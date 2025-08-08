@@ -39,7 +39,7 @@ public enum Message {
     IMPORT_GROUP_EXIST("提示", "导入的模板组已经存在，请修改模板组名称后重试！"),
     IMPORT_TEMPLATE_FILE_NO_EXIST("提示", "选择的文件无效/文件夹目录下无有效的文件存在！"),
     IMPORT_IS_NOT_GLOBAL_CONFIG("提示", "选择的文件非指定格式（格式：模板组名称.tj）！"),
-    IMPORT_IS_NOT_API_DOC("提示","选择的API接口文档模板文件格式错误（格式：xxx.html）！"),
+    IMPORT_IS_NOT_API_DOC("提示", "选择的API接口文档模板文件格式错误（格式：xxx.html）！"),
     ERROR_URL("网址打开错误", "尝试了【%s】次后，我选择了摆烂..."),
     FILENAME_EMPTY("警告", "文件名称为空！"),
     EXPORT_PATH_EMPTY("警告", "保存路径为空！"),
@@ -50,6 +50,10 @@ public enum Message {
     API_DOC_PREVIEW_ERROR("错误", "API文档效果预览出错，无法自动打开！"),
     API_DOC_GENERATE_ERROR("错误", "API文档生成错误！"),
     UNABLE_TO_LOAD_A_CUSTOM_DATA_SOURCE_PATH("警告", "无法加载到自定义数据源路径!"),
+    PDF_PREVIEW_WARN("警告", "文件不存在或不支持桌面操作！"),
+    TABLE_NOT_SELECTED("提示", "未选择需要进行预览的数据表！"),
+    CLEAR_PDF_CACHE_FILES_SUCCESS("提示", "PDF缓存清除成功！"),
+    CLEAR_PDF_CACHE_FILES_FAIL("警告", "PDF缓存清除失败！"),
 
     // 配置标题
     ADD_TEMPLATE("新增模板"),
@@ -64,7 +68,8 @@ public enum Message {
     HELP("帮助"),
     CACHE_ERROR("缓存失败"),
     RENAME_TITLE("重命名（模板组/模板文件）名称"),
-    EXPORT("导出");
+    EXPORT("导出"),
+    SETTINGS("设置");
 
 
     // 消息标题

@@ -45,7 +45,7 @@ public class GenerateActionGroup extends ActionGroup {
             }
         }
         // 创建默认的动作组列表项
-        GenerateAction generateAction = new GenerateAction("TemplateJ Generate");
+        GenerateAction generateAction = new GenerateAction("TemplateJ Generator");
         generateAction.setTableList(tableList);
         return new AnAction[]{generateAction};
     }

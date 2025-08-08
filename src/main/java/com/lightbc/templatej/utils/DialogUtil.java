@@ -42,6 +42,20 @@ public class DialogUtil {
     }
 
     /**
+     * 显示通用对话框
+     *
+     * @param title     标题
+     * @param component 内容组件
+     */
+    public void showCommonDialog(String title, JComponent component) {
+        DialogBuilder builder = getDialogBuilder(title, component);
+        builder.addOkAction();
+        builder.addCancelAction();
+        builder.dispose();
+        builder.show();
+    }
+
+    /**
      * 帮助功能对话框
      *
      * @param title     标题
@@ -97,7 +111,7 @@ public class DialogUtil {
      * @return int ok：0，cancel：1
      */
     public int showApiDialog(String title, String fileName, String content) {
-        EditorUtil util = showCommonDialog(fileName, content);
+        EditorUtil util = showCommonEditorDialog(fileName, content);
         editorPopupMenuListener(RightKeyUtil.getApiDocActions(this.editor));
         return configDialogBuilder(title, this.editorComponent, util);
     }
@@ -111,7 +125,7 @@ public class DialogUtil {
      * @return int ok：0，cancel：1
      */
     public int showConfigDialog(String title, String fileName, String content) {
-        EditorUtil util = showCommonDialog(fileName, content);
+        EditorUtil util = showCommonEditorDialog(fileName, content);
         RightKeyUtil.disableEditorPopupMenu();
         return configDialogBuilder(title, this.editorComponent, util);
     }
@@ -123,7 +137,7 @@ public class DialogUtil {
      * @param content  编辑内容
      * @return editorutil
      */
-    private EditorUtil showCommonDialog(String fileName, String content) {
+    private EditorUtil showCommonEditorDialog(String fileName, String content) {
         EditorUtil util = new EditorUtil();
         this.editorComponent = initEditorComponent(util, fileName, content);
         Project project = ProjectUtil.getProject();
@@ -194,6 +208,24 @@ public class DialogUtil {
     }
 
     /**
+     * 构建模板通用配置信息配置对话框
+     *
+     * @param title     配置对话框标题
+     * @param component 显示的组件
+     * @return int ok：0，cancel：1
+     */
+    public int settingsDialog(String title, JComponent component) {
+        DialogBuilder builder = getDialogBuilder(title, component);
+        Dimension dimension = new Dimension(500, -1);
+        component.setPreferredSize(dimension);
+        builder.addOkAction();
+        builder.addCancelAction();
+        builder.dispose();
+        return builder.show();
+
+    }
+
+    /**
      * 编辑对话框通用配置
      *
      * @param title     标题
@@ -255,6 +287,30 @@ public class DialogUtil {
     }
 
     /**
+     * 显示无操作按钮的对话框组件
+     *
+     * @param title     标题
+     * @param parent    父级窗体
+     * @param component 组件
+     * @param dimension 大小
+     */
+    public void showNoButtonDialog(String title, JComponent parent, JComponent component, Dimension dimension) {
+        JDialog dg = new JDialog();
+        dg.setLayout(new BorderLayout());
+        dg.setTitle(title);
+        if (dimension != null) {
+            dg.setSize(dimension);
+        }
+        dg.setLocationRelativeTo(parent);
+        dg.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        JPanel center = new JPanel(new BorderLayout());
+        center.add(component, BorderLayout.CENTER);
+        dg.add(center, BorderLayout.CENTER);
+        dg.setModal(true);
+        dg.setVisible(true);
+    }
+
+    /**
      * 确认事件监听
      *
      * @param button 确认按钮
@@ -284,4 +340,17 @@ public class DialogUtil {
         }
     }
 
+    /**
+     * 调整对话框窗体大小
+     *
+     * @param w      宽
+     * @param h      高
+     * @param parent 居中窗体对象
+     */
+    public void resize(int w, int h, Component parent) {
+        if (this.dialog != null) {
+            this.dialog.resize(w, h);
+            this.dialog.setLocationRelativeTo(parent);
+        }
+    }
 }

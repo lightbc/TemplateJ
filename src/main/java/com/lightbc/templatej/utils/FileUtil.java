@@ -4,11 +4,13 @@ import com.intellij.openapi.fileChooser.FileChooser;
 import com.intellij.openapi.fileChooser.FileChooserDescriptor;
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
 import com.intellij.openapi.vfs.VirtualFile;
+import com.lightbc.templatej.enums.Message;
 import com.lightbc.templatej.exception.NotExistException;
 import com.lightbc.templatej.interfaces.ConfigInterface;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
+import java.awt.*;
 import java.io.*;
 
 /**
@@ -370,6 +372,64 @@ public class FileUtil {
         String imageDir = getPluginCacheDir().concat(File.separator).concat(ConfigInterface.IMAGES_CACHE_DIR);
         new FileUtil().createDirs(imageDir);
         return imageDir.concat(File.separator).concat(fileName);
+    }
+
+    /**
+     * 获取PDF缓存路径
+     *
+     * @return PDF缓存路径
+     */
+    public static String getPdfCachePath() {
+        String path = getPluginCacheDir().concat(File.separator).concat(ConfigInterface.PDF_CACHE_DIR);
+        new FileUtil().createDirs(path);
+        return path;
+    }
+
+    /**
+     * 删除指定文件夹下的所有文件
+     *
+     * @param dirPath 指定文件夹目录
+     * @return 删除结果，true-成功，false-失败
+     */
+    public static boolean deleteDirFile(String dirPath) {
+        boolean flag = false;
+        try {
+            File file = new File(dirPath);
+            if (file.exists() && file.isDirectory()) {
+                File[] files = file.listFiles();
+                if (files != null && files.length > 0) {
+                    for (File f : files) {
+                        if (f.isFile()) {
+                            f.delete();
+                        }
+                    }
+                }
+            }
+            flag = true;
+        } catch (Exception e) {
+            log.error(e.getMessage());
+        } finally {
+            return flag;
+        }
+    }
+
+    /**
+     * WEB端查看文件
+     *
+     * @param filePath 文件路径
+     */
+    public static void webBrowser(String filePath) {
+        File file = new File(filePath);
+        if (file.exists() && Desktop.isDesktopSupported()) {
+            try {
+                Desktop.getDesktop().open(file);
+            } catch (IOException e) {
+                log.error(e.getMessage());
+            }
+        } else {
+            DialogUtil dialog = new DialogUtil();
+            dialog.showTipsDialog(null, Message.PDF_PREVIEW_WARN.getMsg(), Message.PDF_PREVIEW_WARN.getTitle());
+        }
     }
 
     /**

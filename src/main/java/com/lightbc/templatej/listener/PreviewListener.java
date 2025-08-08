@@ -47,7 +47,7 @@ public class PreviewListener {
                 // 获取完整模板信息（全局配置+单个模板）
                 String sourceCode = templateUtil.getSourceCode(templateCode, globalConfig);
                 // 预览
-                doPreview(groupName, templateFileName, sourceCode, templateUtil.getPropUtil());
+                doPreview(groupName, templateFileName, sourceCode, templateUtil.getPropUtil(), templateUtil);
             } else {
                 dialogUtil.showTipsDialog(null, Message.PREVIEW_CHOICE_TIP.getMsg(), Message.PREVIEW_CHOICE_TIP.getTitle());
             }
@@ -61,8 +61,9 @@ public class PreviewListener {
      * @param templateFileName 模板文件名称
      * @param sourceCode       模板内容
      * @param util             插件属性工具
+     * @param templateUtil     模板工具类
      */
-    private void doPreview(String groupName, String templateFileName, String sourceCode, PropertiesUtil util) {
+    private void doPreview(String groupName, String templateFileName, String sourceCode, PropertiesUtil util, TemplateUtil templateUtil) {
         DialogUtil dialogUtil = new DialogUtil();
         // 获取database已连接数据库连接信息
         DataBaseUtil dataBaseUtil = new DataBaseUtil();
@@ -71,7 +72,7 @@ public class PreviewListener {
             dialogUtil.showTipsDialog(null, Message.DATABASE_NOT_CONNECT.getMsg(), Message.DATABASE_NOT_CONNECT.getTitle());
             return;
         }
-        PreviewUI previewUI = new PreviewUI(groupName, templateFileName, sourceCode, dataBaseUtil, util);
+        PreviewUI previewUI = new PreviewUI(groupName, templateFileName, sourceCode, dataBaseUtil, util, templateUtil);
         dialogUtil.showPreviewDialog(Message.PREVIEW_TEMPLATE.getTitle(), previewUI.getMainPanel(), previewUI.getEditorUtil());
     }
 }

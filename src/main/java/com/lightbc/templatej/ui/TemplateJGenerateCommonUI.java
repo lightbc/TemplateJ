@@ -168,7 +168,12 @@ public class TemplateJGenerateCommonUI {
      * 保存位置组件事件监听
      */
     private void savePathListener() {
-        this.savePath.addActionListener(e -> this.savePath.setText(FileUtil.getVirtualFileDir()));
+        this.savePath.addActionListener(e -> {
+            String fileDir = FileUtil.getVirtualFileDir();
+            if (StringUtils.isNotBlank(fileDir)) {
+                this.savePath.setText(fileDir);
+            }
+        });
     }
 
     /**

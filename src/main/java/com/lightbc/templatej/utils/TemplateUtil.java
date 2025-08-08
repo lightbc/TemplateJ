@@ -183,6 +183,8 @@ public class TemplateUtil {
         tp.setGroupFiles(template.getGroupFiles());
         tp.setFileContentMap(template.getFileContentMap());
         tp.setApiDoc(template.getApiDoc());
+        tp.setAuthor(template.getAuthor());
+        tp.setVersion(template.getVersion());
         tp.setGlobalConfig(template.getGlobalConfig());
         // 复制原模板组配置的JavaType类型映射信息
         tp.setTypeMapper(template.getTypeMapper());
@@ -274,11 +276,24 @@ public class TemplateUtil {
             }
         }
         // 获取新模板对象
-        Template t = getNewTemplate(groupName, list, map, template.getGlobalConfig());
+        Template t = getNewTemplate(groupName, list, map, template.getGlobalConfig(), template.getApiDoc(), template.getAuthor(), template.getVersion());
         // 删除旧模板对象
         this.templates.remove(index);
         // 根据删除模板对象下标，新增新的模板对象
         this.templates.add(index, t);
+    }
+
+    /**
+     * 更新模板文件
+     *
+     * @param groupName 旧模板组名称
+     * @param nTemplate 新的模板对象
+     */
+    public void updateTemplate(String groupName, Template nTemplate) {
+        Template template = getTemplate(groupName);
+        int index = this.templates.indexOf(template);
+        this.templates.remove(index);
+        this.templates.add(index, nTemplate);
     }
 
     /**
@@ -292,7 +307,7 @@ public class TemplateUtil {
     private void commonOperate(Template template, String name, String content, int index) {
         List<String> groupFiles = template.getGroupFiles();
         Map<String, String> fileContentMap = template.getFileContentMap();
-        Template t = getNewTemplate(template.getGroupName(), getNewGroupFiles(groupFiles, name), getNewFileContentMap(fileContentMap, name, content), template.getGlobalConfig());
+        Template t = getNewTemplate(template.getGroupName(), getNewGroupFiles(groupFiles, name), getNewFileContentMap(fileContentMap, name, content), template.getGlobalConfig(), template.getApiDoc(), template.getAuthor(), template.getVersion());
         // 删除旧的
         this.templates.remove(index);
         // 添加新的
@@ -306,14 +321,20 @@ public class TemplateUtil {
      * @param groupFiles     模板文件
      * @param fileContentMap 模板文件内容
      * @param globalConfig   模板组全局配置信息
+     * @param apiDoc         接口文档模板
+     * @param author         作者
+     * @param version        版本
      * @return template
      */
-    private Template getNewTemplate(String groupName, List<String> groupFiles, Map<String, String> fileContentMap, String globalConfig) {
+    private Template getNewTemplate(String groupName, List<String> groupFiles, Map<String, String> fileContentMap, String globalConfig, String apiDoc, String author, String version) {
         Template template = new Template();
         template.setGroupName(groupName);
         template.setGroupFiles(groupFiles);
         template.setFileContentMap(fileContentMap);
         template.setGlobalConfig(globalConfig);
+        template.setApiDoc(apiDoc);
+        template.setAuthor(author);
+        template.setVersion(version);
         return template;
     }
 
@@ -440,9 +461,9 @@ public class TemplateUtil {
             String[] tcs = templateCode.split("\n");
             StringBuilder builder = new StringBuilder();
             for (String s : tcs) {
-                s = s.trim();
+                String ts = s.trim();
                 // 移除模板文件中，##开头的所有插件属性配置项内容
-                if (!s.startsWith("##")) {
+                if (!ts.startsWith("##")) {
                     builder.append(s).append("\n");
                 }
             }

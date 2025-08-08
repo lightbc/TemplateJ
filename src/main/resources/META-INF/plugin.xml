@@ -1,19 +1,20 @@
 <idea-plugin>
     <id>com.lightbc.templatej</id>
     <name>TemplateJ</name>
-    <version>1.4.2-RELEASE</version>
+    <version>1.5.1-RELEASE</version>
     <vendor email="lightbc@163.com" url="https://www.cnblogs.com/lightbc/">lightbc</vendor>
 
     <description>
-        <![CDATA[
-        <P>English Description：</p>
+        <![CDATA[TemplateJ is a plugin tool designed to address repetitive development processes and enhance work efficiency.<br/>
+        <br/>
+        <p>English：</p>
         <p>
         TemplateJ is a template generation solution.<br/>
         Based on the FreeMarker template engine, it solves repetitive processes in the development process with one click.<br/>
         It has good compatibility with MySQL databases.
         </p>
         <br/>
-        <p>中文描述：</p>
+        <p>中文：</p>
         <p>
         TemplateJ是一个模板生成解决方案。<br/>
         基于FreeMarker模板引擎，一键解决开发过程中的重复过程。<br/>
@@ -24,21 +25,15 @@
 
     <change-notes>
         <![CDATA[
-        <h3>v1.4.2-RELEASE</h3>
-        <ol>
-            <li>API interface document export/import logic adjustment.</li>
-            <li>Remove reprocessing when automatically adding plugin properties to the template file.</li>
-            <li>Partial code logic adjustment.</li>
-            <li>Fix other known issues.</li>
-        </ol>
+        <h3>v1.5.1-RELEASE</h3>
+        <p>1. The issue of error generation and export when creating templates has been fixed. </p>
+        <p>2. Fixed the issue where the generated template file did not retain the format of the template file. </p>
+        <p>3. Fix other known issues. </p>
 
-        <h3>v1.4.2-RELEASE</h3>
-        <ol>
-            <li>API接口文档导出/导入逻辑调整。</li>
-            <li>模板文件中自动添加插件属性时去重处理。</li>
-            <li>部分代码逻辑调整。</li>
-            <li>其它已知问题修复。</li>
-        </ol>
+        <h3>v1.5.1-RELEASE</h3>
+        <p>1、模板生成导出报错问题修复。</p>
+        <p>2、修复生成的模板文件未保留模板文件格式问题。</p>
+        <p>3、修复其它已知问题。</p>
         ]]>
     </change-notes>
 

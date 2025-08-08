@@ -24,8 +24,10 @@ public class DefaultTemplateParams {
                 "package ${controllerPackagePath};\n" +
                 "\n" +
                 "import java.util.List;\n" +
+                "import com.alibaba.fastjson.JSONArray;\n" +
                 "\n" +
                 "import org.springframework.beans.factory.annotation.Autowired;\n" +
+                "import org.springframework.web.bind.annotation.RequestBody;\n" +
                 "import org.springframework.web.bind.annotation.RequestMapping;\n" +
                 "import org.springframework.web.bind.annotation.RestController;\n" +
                 "import org.springframework.web.bind.annotation.RequestMethod;\n" +
@@ -45,6 +47,16 @@ public class DefaultTemplateParams {
                 "public class ${fileName} {\n" +
                 "    @Autowired\n" +
                 "    private ${serviceName} ${serviceBean};\n" +
+                "\n" +
+                "    /**\n" +
+                "    * 插入批量数据\n" +
+                "    * @param json 批量数据\n" +
+                "    */\n" +
+                "    @RequestMapping(value=\"/add/batch\",method=RequestMethod.POST)\n" +
+                "    public void insertBatch(@RequestBody String json){\n" +
+                "        List<${tableName}> batch = JSONArray.parseArray(json,${tableName}.class);\n" +
+                "        ${serviceBean}.insertBatch(batch);\n" +
+                "    }\n" +
                 "\n" +
                 "    /**\n" +
                 "    * 单条数据插入\n" +
@@ -158,6 +170,12 @@ public class DefaultTemplateParams {
                 "public interface ${fileName}{\n" +
                 "\n" +
                 "    /**\n" +
+                "    * 插入批量数据\n" +
+                "    * @param batch 批量数据\n" +
+                "    */\n" +
+                "    int insertBatch(List<${tableName}> batch);\n" +
+                "\n" +
+                "    /**\n" +
                 "    * 单条数据插入\n" +
                 "    * @param add 单条数据\n" +
                 "    */\n" +
@@ -245,6 +263,27 @@ public class DefaultTemplateParams {
                 "        </#list>\n" +
                 "        </trim>\n" +
                 "    </sql>\n" +
+                "\n" +
+                "    <!-- 插入批量数据 -->\n" +
+                "    <insert id=\"insertBatch\" parameterType=\"java.util.List\">\n" +
+                "        insert into ${table.getSchemaName()}.${table.getOriginName()}\n" +
+                "        <#-- 压缩成一行，移除字符串两端空字符显示 -->\n" +
+                "        (<@compress single_line=true>\n" +
+                "            <#list columns as column>\n" +
+                "                ${column.originColumnName}\n" +
+                "                    <#if column_has_next>,</#if>\n" +
+                "            </#list>\n" +
+                "        </@compress>) values\n" +
+                "        <foreach collection=\"list\" item=\"item\" index=\"index\" separator=\",\">\n" +
+                "        <#-- 压缩成一行，移除字符串两端空字符显示 -->\n" +
+                "        (<@compress single_line=true>\n" +
+                "        <#list columns as column>\n" +
+                "            ${tools.append(\"#{\",\"item.\",tools.toLowerCamelCase(\"${column.columnName}\"),\"}\")}\n" +
+                "            <#if column_has_next>,</#if>\n" +
+                "        </#list>\n" +
+                "        </@compress>)\n" +
+                "        </foreach>\n" +
+                "    </insert>\n" +
                 "\n" +
                 "    <!-- 插入数据 -->\n" +
                 "    <insert id=\"insert\">\n" +
@@ -355,6 +394,12 @@ public class DefaultTemplateParams {
                 "public interface ${fileName}{\n" +
                 "\n" +
                 "    /**\n" +
+                "    * 插入批量数据\n" +
+                "    * @param batch 批量数据\n" +
+                "    */\n" +
+                "    int insertBatch(List<${tableName}> batch);\n" +
+                "\n" +
+                "    /**\n" +
                 "    * 单条数据插入\n" +
                 "    * @param add 单条数据\n" +
                 "    */\n" +
@@ -414,6 +459,14 @@ public class DefaultTemplateParams {
                 "    private ${mapperName} ${mapperBean};\n" +
                 "\n" +
                 "    /**\n" +
+                "    * 插入批量数据\n" +
+                "    * @param batch 批量数据\n" +
+                "    */\n" +
+                "    public int insertBatch(List<${tableName}> batch){\n" +
+                "        return ${mapperBean}.insertBatch(batch);\n" +
+                "    }\n" +
+                "\n" +
+                "    /**\n" +
                 "    * 单条数据插入\n" +
                 "    * @param add 单条数据\n" +
                 "    */\n" +
@@ -471,12 +524,10 @@ public class DefaultTemplateParams {
      * @return string API接口文档内容
      */
     private static String getDefaultApiDoc() {
-        return "<#assign author=\"lightbc\">\n" +
-                "<#assign version=\"1.0.0\">\n" +
-                "<#assign description=\"初版\">\n" +
+        return "<#assign description=\"初版\">\n" +
                 "<#assign editData=tools.getDate(\"yyyy-MM-dd\")>\n" +
                 "<#assign columns=table.getColumns()>\n" +
-                "<#assign pdfTitle=\"${table.getComment()!''}对接文档V${version}\">\n" +
+                "<#assign pdfTitle=\"${table.getComment()!''}对接文档${version}\">\n" +
                 "${generate.setFileName(pdfTitle)}\n" +
                 "<!DOCTYPE html>\n" +
                 "<html>\n" +
@@ -867,9 +918,7 @@ public class DefaultTemplateParams {
      * @return string 全局配置容
      */
     private static String getDefaultGlobalConfig() {
-        return "<#assign author=\"lightbc\">\n" +
-                "<#assign version=\"1.0.0\">\n" +
-                "<#assign date=tools.getDate(\"yyyy-MM-dd HH:mm:ss\")>\n" +
+        return "<#assign date=tools.getDate(\"yyyy-MM-dd HH:mm:ss\")>\n" +
                 "\n" +
                 "<#assign serviceName=\"${tableName}Service\">\n" +
                 "<#assign mapperName=\"${tableName}Mapper\">\n" +
@@ -915,6 +964,10 @@ public class DefaultTemplateParams {
         template.setTypeMapper(getDefaultTableData());
         // 默认JdbcType类型映射集
         template.setJdbcTypeMapper(getDefaultJdbcTypeTableData());
+        // 作者
+        template.setAuthor(ConfigInterface.AUTHOR);
+        // 版本
+        template.setVersion(ConfigInterface.VERSION);
         templates.add(template);
         return templates;
     }

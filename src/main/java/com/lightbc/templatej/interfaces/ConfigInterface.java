@@ -30,8 +30,6 @@ public interface ConfigInterface {
     String DEFAULT_PACKAGE_NAME = "com.lightbc.templatej";
     // 默认新名称后缀
     String DEFAULT_RENAME_SUFFIX = "-副本";
-    // 预览功能，表搜索框占位符
-    String TABLE_NAME_SEARCH_PLACEHOLDER = "按回车查询";
     // 插件缓存数据目录
     String PLUGIN_CACHE_DIR = "cache";
     // 插件配置文件名称
@@ -50,12 +48,16 @@ public interface ConfigInterface {
     String API_DOC_EXT = ".html";
     // API文档文件类型，无点
     String API_DOC_EXT_WITH_NO_DOT = "html";
-    // api 文档缓存目录
-    String API_DOC_CACHE_DIR = "api";
     // pdf
     String PDF = ".pdf";
     // 图片缓存目录
     String IMAGES_CACHE_DIR = "images";
     // 前端传参对象key
     String GENERATE_KEY_NAME = "generate";
+    // pdf预览缓存目录
+    String PDF_CACHE_DIR = "pdf";
+    // 作者
+    String AUTHOR = "lightbc";
+    // 版本
+    String VERSION = "V1.0.0";
 }

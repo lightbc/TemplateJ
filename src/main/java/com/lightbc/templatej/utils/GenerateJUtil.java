@@ -176,7 +176,9 @@ public class GenerateJUtil {
      */
     @SuppressWarnings("JavaDoc")
     private Template getTemplate(String fileName, String sourceCode) throws Exception {
-        return new Template(fileName, sourceCode, getConfiguration());
+        StringReader reader = new StringReader(sourceCode);
+        BufferedReader br = new BufferedReader(reader);
+        return new Template(fileName, br, getConfiguration());
     }
 
     /**
@@ -256,7 +258,7 @@ public class GenerateJUtil {
         Module[] modules = ModuleManager.getInstance(project).getModules();
         String root;
         root = ProjectUtil.getModulePath(modules[0]);
-        return getCommonDataModel(root, ConfigInterface.DEFAULT_PACKAGE_NAME, null, new Generate(), t);
+        return getCommonDataModel(groupName, root, ConfigInterface.DEFAULT_PACKAGE_NAME, null, new Generate(), t);
     }
 
     /**
@@ -277,12 +279,13 @@ public class GenerateJUtil {
             fileName = t.getName().concat(fileName.substring(fileName.indexOf(".")));
         }
         generate.setFileName(fileName);
-        return getCommonDataModel(rootPath, packagePath, generatePath, generate, t);
+        return getCommonDataModel(groupName, rootPath, packagePath, generatePath, generate, t);
     }
 
     /**
      * 获取通用的模板引擎的数据模型
      *
+     * @param groupName    模板组名称
      * @param root         项目根路径
      * @param packageName  包名
      * @param generatePath 生成路径
@@ -290,9 +293,14 @@ public class GenerateJUtil {
      * @param t            数据表处理后对象
      * @return Map<String, Object>
      */
-    public Map<String, Object> getCommonDataModel(String root, String packageName, String generatePath, Generate generate, Table t) {
+    public Map<String, Object> getCommonDataModel(String groupName, String root, String packageName, String generatePath, Generate generate, Table t) {
         Map<String, Object> map = new HashMap<>();
         ToolsUtil toolsUtil = new ToolsUtil();
+        if (StringUtils.isNotBlank(groupName)) {
+            com.lightbc.templatej.entity.Template template = this.templateUtil.getTemplate(groupName);
+            map.put("author", template.getAuthor());
+            map.put("version", template.getVersion());
+        }
         map.put("rootPath", root);
         map.put("tools", toolsUtil);
         map.put("packageName", packageName);

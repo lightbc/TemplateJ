@@ -21,4 +21,8 @@ public class Template {
     private Object[][] jdbcTypeMapper;
     // API接口文档模板
     private String apiDoc;
+    // 作者
+    private String author;
+    // 版本
+    private String version;
 }

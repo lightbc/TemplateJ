@@ -12,11 +12,13 @@ import com.intellij.psi.PsiFile;
 import com.lightbc.templatej.action.EditorPopupMenuActionGroup;
 import com.lightbc.templatej.components.TextField;
 import com.lightbc.templatej.entity.Generate;
+import com.lightbc.templatej.enums.Message;
 import com.lightbc.templatej.interfaces.ConfigInterface;
 import com.lightbc.templatej.interfaces.TemplateJInterface;
 import com.lightbc.templatej.renderer.CustomJTreeRenderer;
 import com.lightbc.templatej.utils.*;
 import lombok.Data;
+import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
@@ -28,6 +30,7 @@ import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
+import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Enumeration;
 import java.util.List;
@@ -44,6 +47,8 @@ public class PreviewUI {
     // 数据库树形结构组件
     private JTree tree;
     private JPanel searchPanel;
+    private TextField tableNameSearch;
+    private JButton apiButton;
     // 模板名称
     private String templateFileName;
     // 显示内容
@@ -65,14 +70,19 @@ public class PreviewUI {
     private TreePath expandSchemaPath;
     // 插件自定义属性
     private PropertiesUtil propUtil;
+    // 获取数据模型
+    private Map<String, Object> dataModel;
+    // 模板工具类
+    private TemplateUtil templateUtil;
 
-    public PreviewUI(String groupName, String templateFileName, String sourceCode, DataBaseUtil dataBaseUtil, PropertiesUtil propUtil) {
+    public PreviewUI(String groupName, String templateFileName, String sourceCode, DataBaseUtil dataBaseUtil, PropertiesUtil propUtil, TemplateUtil templateUtil) {
         this.editorUtil = new EditorUtil();
         this.groupName = groupName;
         this.templateFileName = templateFileName;
         this.sourceCode = sourceCode;
         this.dataBaseUtil = dataBaseUtil;
         this.propUtil = propUtil;
+        this.templateUtil = templateUtil;
         this.autoPreview = Boolean.parseBoolean(this.propUtil.getValue(TemplateJInterface.AUTO_PREVIEW));
         init();
     }
@@ -88,6 +98,7 @@ public class PreviewUI {
             initSearch();
             treeListener();
             refreshEditor(templateFileName, content);
+            apiPreview();
         }
     }
 
@@ -95,10 +106,6 @@ public class PreviewUI {
      * 初始化查询功能
      */
     private void initSearch() {
-        TextField tableNameSearch = new TextField();
-        tableNameSearch.setPlaceholder(ConfigInterface.TABLE_NAME_SEARCH_PLACEHOLDER);
-        searchPanel.setLayout(new BorderLayout());
-        searchPanel.add(tableNameSearch, BorderLayout.CENTER);
         // 查询节点
         tableNameSearch.addKeyListener(new KeyAdapter() {
             @Override
@@ -190,7 +197,7 @@ public class PreviewUI {
      */
     private void show() {
         GenerateJUtil generateJUtil = new GenerateJUtil();
-        Map<String, Object> dataModel = generateJUtil.getCommonDataModel(null, ConfigInterface.DEFAULT_PACKAGE_NAME, null, new Generate(), null);
+        Map<String, Object> dataModel = generateJUtil.getCommonDataModel(this.groupName, null, ConfigInterface.DEFAULT_PACKAGE_NAME, null, new Generate(), null);
         String curContent = generateJUtil.generate(templateFileName, sourceCode, dataModel, this.propUtil);
         refreshEditor(templateFileName, curContent);
     }
@@ -230,7 +237,7 @@ public class PreviewUI {
                 DbTable dbTable = dataBaseUtil.getTable(dataSourceMap.get(dataSourceName), schema, selectTableName);
                 GenerateJUtil generateJUtil = new GenerateJUtil();
                 // 获取数据模型
-                Map<String, Object> dataModel = generateJUtil.getPreviewDataModel(groupName, dbTable);
+                dataModel = generateJUtil.getPreviewDataModel(groupName, dbTable);
                 curContent = generateJUtil.generate(templateFileName, sourceCode, dataModel, this.propUtil);
             }
         } catch (InvocationTargetException e) {
@@ -254,12 +261,13 @@ public class PreviewUI {
         splitPane.setRightComponent(editorComponent);
         if (autoPreview) {
             splitPane.getLeftComponent().setVisible(false);
-        } else {
-            splitPane.setDividerLocation(200);
-            splitPane.setDividerSize(1);
         }
         editorUtil.highLighter(fileName, ProjectUtil.getProject());
         editorPopupMenuListener();
+
+        // 设置分割线的位置及宽度
+        splitPane.setDividerLocation(350);
+        splitPane.setDividerSize(2);
     }
 
     /**
@@ -301,6 +309,40 @@ public class PreviewUI {
                         EditorPopupMenuActionGroup.setChildren(null);
                     }
                 }
+            }
+        });
+    }
+
+    /**
+     * Api接口文档预览
+     */
+    private void apiPreview() {
+        this.apiButton.addActionListener(e -> {
+            GenerateJUtil generateJUtil = new GenerateJUtil();
+            // PDF名称
+            String pdfName = StringUtils.isNotBlank(this.groupName) ? this.groupName.concat(ConfigInterface.PDF) : CommonUtil.getUUIDFileName(ConfigInterface.PDF);
+            String sCode = this.templateUtil.getTemplate(this.groupName).getApiDoc();
+            DialogUtil dialog = new DialogUtil();
+            // 判断数据表是否选择
+            if (this.dataModel != null) {
+                // 获取数据模型
+                String content = generateJUtil.generate(pdfName, sCode, this.dataModel, this.propUtil);
+                // 缓存目录
+                String cacheDir = FileUtil.getPdfCachePath();
+                boolean b = PluginUtil.saveApiDoc(pdfName, content, cacheDir);
+                // 判断PDF缓存文件是否生成成功,成功查看，失败提示
+                if (b) {
+                    String pdfFilePath = cacheDir.concat(File.separator).concat(pdfName);
+                    PDFPreviewerUI pdfPreviewerUI = new PDFPreviewerUI(pdfFilePath);
+                    // 设置滚动条，并设置窗体默认宽高
+                    JScrollPane pane = new JScrollPane(pdfPreviewerUI.getMainPanel());
+                    pane.setPreferredSize(new Dimension(1000, 1200));
+                    dialog.showCommonDialog(Message.API_DCO.getTitle().concat(this.groupName), pane);
+                } else {
+                    dialog.showTipsDialog(null, Message.API_DOC_GENERATE_ERROR.getMsg(), Message.API_DOC_GENERATE_ERROR.getTitle());
+                }
+            } else {
+                dialog.showTipsDialog(null, Message.TABLE_NOT_SELECTED.getMsg(), Message.TABLE_NOT_SELECTED.getTitle());
             }
         });
     }

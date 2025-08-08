@@ -69,7 +69,6 @@ public class TemplateJUI implements Configurable {
     // 选择器组件面板
     private JPanel selectorPanel;
     private JButton jdbcType;
-    private JButton api;
     // 通用组件
     private TemplateJCommonUI commonUI;
 
@@ -134,8 +133,6 @@ public class TemplateJUI implements Configurable {
         new EditNameListener(this);
         // 预览功能事件监听
         new PreviewListener(this);
-        // API接口文档配置时间监听
-        new ApiDocListener(this);
         // 模板组全局配置事件监听
         new GroupConfigListener(this);
         // 数据类型映射器功能事件监听
@@ -316,8 +313,6 @@ public class TemplateJUI implements Configurable {
         this.reset.setIcon(AllIcons.General.Reset);
 
         // 自定义图标
-        // API文档按钮图标
-        this.api.setIcon(CustomIcon.API);
         // JdbcType按钮图标
         this.jdbcType.setIcon(CustomIcon.JDBC_TYPE_MAPPER);
         // JavaType按钮图标

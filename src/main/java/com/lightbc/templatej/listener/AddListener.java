@@ -7,6 +7,7 @@ import com.lightbc.templatej.ui.TemplateJCommonUI;
 import com.lightbc.templatej.ui.TemplateJUI;
 import com.lightbc.templatej.utils.*;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 
 import javax.swing.*;
 import java.util.Enumeration;
@@ -47,7 +48,7 @@ public class AddListener {
             if (c == 0) {
                 DialogUtil dialogUtil = new DialogUtil();
                 String rename = this.commonUI.getRename().getText().trim();
-                if (rename.equals("")) {
+                if (StringUtils.isBlank(rename)) {
                     dialogUtil.showTipsDialog(this.templateJUI.getMainPanel(), Message.ADD_CHOICE_FAIL.getMsg(), Message.ADD_CHOICE_FAIL.getTitle());
                     return;
                 }
