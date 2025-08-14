@@ -43,6 +43,8 @@ public class TemplateJSettings {
      * 初始化模板
      */
     private void initTemplate() {
+        // 缓存默认模板组文件
+        new FileUtil().cacheDefaultTemplateFiles();
         this.templates = DefaultTemplateParams.getDefaultTemplates();
     }
 

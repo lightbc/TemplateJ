@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.lightbc.templatej</id>
     <name>TemplateJ</name>
-    <version>1.5.1-RELEASE</version>
+    <version>1.5.2-RELEASE</version>
     <vendor email="lightbc@163.com" url="https://www.cnblogs.com/lightbc/">lightbc</vendor>
 
     <description>
@@ -25,15 +25,23 @@
 
     <change-notes>
         <![CDATA[
-        <h3>v1.5.1-RELEASE</h3>
-        <p>1. The issue of error generation and export when creating templates has been fixed. </p>
-        <p>2. Fixed the issue where the generated template file did not retain the format of the template file. </p>
-        <p>3. Fix other known issues. </p>
+        <h3>v1.5.2-RELEASE</h3>
+        <p>1. Fixed the issue where editing a template file with the same name in the copied template group would cause the template file with the same name in both template groups to change simultaneously. </p>
+        <p>2. Fixed the null pointer issue in the preview function when there is no attribute configuration code. </p>
+        <p>3. Adjust the value of [pkType] in the global configuration file. </p>
+        <p>4. Fixed an issue in the template generator where, after switching templates, the "Select All" button could not reset its checked state when it was in the checked state. </p>
+        <p>5. Adjust the logic of the template import function. When importing a template, use the default author and version parameters. </p>
+        <p>6. Adjusted the template function code. The default template now exists as a separate file. </p>
+        <p>7. Fix and adjustment of other known issues. </p>
 
-        <h3>v1.5.1-RELEASE</h3>
-        <p>1、模板生成导出报错问题修复。</p>
-        <p>2、修复生成的模板文件未保留模板文件格式问题。</p>
-        <p>3、修复其它已知问题。</p>
+        <h3>v1.5.2-RELEASE</h3>
+        <p>1、修复复制模板组后，编辑相同名称模板文件，两个模板组中同名的模板文件同时发生改变的问题。</p>
+        <p>2、修复预览功能中，无属性配置代码时，空指针的问题。</p>
+        <p>3、调整全局配置文件中的【pkType】取值问题。</p>
+        <p>4、修复模板生成器，切换模板后，全选按钮在勾选状态时，无法重置勾选状态的问题。</p>
+        <p>5、调整模板导入功能逻辑，模板导入时，使用默认的作者、版本参数。</p>
+        <p>6、模板模板功能代码调整，默认模板以单独文件形式存在。</p>
+        <p>7、其它已知问题修复及调整。</p>
         ]]>
     </change-notes>
 

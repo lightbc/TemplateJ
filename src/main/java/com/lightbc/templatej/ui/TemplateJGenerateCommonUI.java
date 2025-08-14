@@ -140,6 +140,8 @@ public class TemplateJGenerateCommonUI {
      */
     private void groupSelectListener() {
         this.groupBox.addActionListener(e -> {
+            // 全选框去除勾选
+            this.allCheck.setSelected(false);
             Template template = this.templateUtil.getTemplate(getGroupName());
             if (template != null) {
                 List<String> fileList = this.templateUtil.getGroupFileNames(template);

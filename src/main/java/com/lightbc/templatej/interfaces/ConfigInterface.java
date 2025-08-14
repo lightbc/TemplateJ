@@ -56,8 +56,12 @@ public interface ConfigInterface {
     String GENERATE_KEY_NAME = "generate";
     // pdf预览缓存目录
     String PDF_CACHE_DIR = "pdf";
+    // 默认模板文件缓存目录
+    String DEFAULT_TEMPLATE_CACHE_DIR = "default";
     // 作者
     String AUTHOR = "lightbc";
     // 版本
     String VERSION = "V1.0.0";
+    // 分隔符
+    String SEPARATOR = "/";
 }

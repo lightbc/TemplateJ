@@ -4,6 +4,7 @@ import com.intellij.openapi.fileChooser.FileChooser;
 import com.intellij.openapi.fileChooser.FileChooserDescriptor;
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
 import com.intellij.openapi.vfs.VirtualFile;
+import com.lightbc.templatej.enums.DefaultTemplate;
 import com.lightbc.templatej.enums.Message;
 import com.lightbc.templatej.exception.NotExistException;
 import com.lightbc.templatej.interfaces.ConfigInterface;
@@ -274,36 +275,7 @@ public class FileUtil {
         if (!isImage(oPath)) {
             return;
         }
-        InputStream is = null;
-        BufferedInputStream bis = null;
-        FileOutputStream fos = null;
-        try {
-            is = getInputStream(oPath);
-            bis = new BufferedInputStream(is);
-            fos = new FileOutputStream(savePath);
-            byte[] buffer = new byte[1024];
-            int len;
-            while ((len = bis.read(buffer, 0, 1024)) > 0) {
-                fos.write(buffer, 0, len);
-            }
-            fos.flush();
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (fos != null) {
-                    fos.close();
-                }
-                if (bis != null) {
-                    bis.close();
-                }
-                if (is != null) {
-                    is.close();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
+        cacheFile(oPath, savePath);
     }
 
     /**
@@ -383,6 +355,39 @@ public class FileUtil {
         String path = getPluginCacheDir().concat(File.separator).concat(ConfigInterface.PDF_CACHE_DIR);
         new FileUtil().createDirs(path);
         return path;
+    }
+
+    /**
+     * 获取默认模板文件缓存路径
+     *
+     * @return 默认模板文件缓存路径
+     */
+    public static String getDefaultTemplateCachePath() {
+        String path = getPluginCacheDir().concat(File.separator).concat(ConfigInterface.DEFAULT_TEMPLATE_CACHE_DIR);
+        new FileUtil().createDirs(path);
+        return path;
+    }
+
+    /**
+     * 获取默认模板文件内容
+     *
+     * @param fileName 模板文件名称
+     * @return 模板内容
+     */
+    public String getDefaultTemplateTxt(String fileName) {
+        String filePath = getDefaultTemplateCachePath().concat(File.separator).concat(fileName);
+        return read(filePath);
+    }
+
+    /**
+     * 缓存默认模板组
+     */
+    public void cacheDefaultTemplateFiles() {
+        for (DefaultTemplate dt : DefaultTemplate.values()) {
+            String origin = ConfigInterface.SEPARATOR.concat(ConfigInterface.DEFAULT_TEMPLATE_CACHE_DIR).concat(ConfigInterface.SEPARATOR).concat(dt.getFileName());
+            String target = getDefaultTemplateCachePath().concat(File.separator).concat(dt.getFileName());
+            cacheFile(origin, target);
+        }
     }
 
     /**
@@ -604,4 +609,42 @@ public class FileUtil {
         return ProjectUtil.getProject().getProjectFile();
     }
 
+    /**
+     * 缓存文件
+     *
+     * @param oPath    文件源路径
+     * @param savePath 文件缓存路径
+     */
+    public synchronized static void cacheFile(String oPath, String savePath) {
+        InputStream is = null;
+        BufferedInputStream bis = null;
+        FileOutputStream fos = null;
+        try {
+            is = getInputStream(oPath);
+            bis = new BufferedInputStream(is);
+            fos = new FileOutputStream(savePath);
+            byte[] buffer = new byte[1024];
+            int len;
+            while ((len = bis.read(buffer, 0, 1024)) > 0) {
+                fos.write(buffer, 0, len);
+            }
+            fos.flush();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (fos != null) {
+                    fos.close();
+                }
+                if (bis != null) {
+                    bis.close();
+                }
+                if (is != null) {
+                    is.close();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 }

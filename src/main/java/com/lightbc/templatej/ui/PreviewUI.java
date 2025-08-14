@@ -83,7 +83,7 @@ public class PreviewUI {
         this.dataBaseUtil = dataBaseUtil;
         this.propUtil = propUtil;
         this.templateUtil = templateUtil;
-        this.autoPreview = Boolean.parseBoolean(this.propUtil.getValue(TemplateJInterface.AUTO_PREVIEW));
+        this.autoPreview = propUtil != null && Boolean.parseBoolean(propUtil.getValue(TemplateJInterface.AUTO_PREVIEW));
         init();
     }
 

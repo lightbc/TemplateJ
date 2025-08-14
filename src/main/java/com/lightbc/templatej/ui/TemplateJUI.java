@@ -24,6 +24,7 @@ import org.jetbrains.annotations.Nullable;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -261,7 +262,9 @@ public class TemplateJUI implements Configurable {
         Template template = this.templateUtil.getTemplate(groupName);
         Map<String, String> fileContentMap = template.getFileContentMap();
         // 保存编辑的模板文件内容
-        fileContentMap.put(templateFileName, this.modified);
+        Map<String, String> newFileContentMap = new HashMap<>(fileContentMap);
+        newFileContentMap.put(templateFileName, this.modified);
+        template.setFileContentMap(newFileContentMap);
         refresh();
     }
 

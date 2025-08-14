@@ -41,7 +41,7 @@ public class ImportListener {
     private void importTemplate() {
         this.templateJUI.getImportButton().addActionListener((e) -> {
             DialogUtil dialogUtil = new DialogUtil();
-            ImportUI importUI = new ImportUI(this.templateJUI,dialogUtil);
+            ImportUI importUI = new ImportUI(this.templateJUI, dialogUtil);
             dialogUtil.setOkBtn(importUI.getOk());
             dialogUtil.setCancelBtn(importUI.getCancel());
             confirmListener(importUI, dialogUtil, dialogUtil.getOkBtn());
@@ -155,6 +155,10 @@ public class ImportListener {
             // 导入类型映射器默认数据
             getTypeMapper(ui, template);
         }
+        // 设置默认作者
+        template.setAuthor(ConfigInterface.AUTHOR);
+        // 设置默认版本
+        template.setVersion(ConfigInterface.VERSION);
         return template;
     }
 
