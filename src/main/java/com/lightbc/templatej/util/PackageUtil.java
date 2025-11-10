@@ -70,14 +70,14 @@ public class PackageUtil {
         if (Objects.isNull(vf)) {
             return parentNode;
         }
-        if (!vf.isDirectory()) {
-            return parentNode;
-        }
         VirtualFile[] vfs = vf.getChildren();
         if (Objects.isNull(vfs) || vfs.length == 0) {
             return parentNode;
         }
         for (VirtualFile virtualFile : vfs) {
+            if (!virtualFile.isDirectory()) {
+                continue;
+            }
             String name = virtualFile.getName();
             DefaultMutableTreeNode treeNode = new DefaultMutableTreeNode(name);
             getNodes(treeNode, virtualFile);
