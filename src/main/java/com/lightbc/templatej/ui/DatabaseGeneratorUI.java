@@ -87,7 +87,6 @@ public class DatabaseGeneratorUI {
         this.corePanel.removeAll();
         this.selectModuleName = (String) this.module.getSelectedItem();
         this.coreComponent = getCoreUI(this.selectModuleName);
-        this.coreComponent.setModuleName(this.selectModuleName);
         this.corePanel.setLayout(new BorderLayout());
         this.corePanel.add(this.coreComponent.getMainPanel(), BorderLayout.CENTER);
         // 重绘

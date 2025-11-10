@@ -2,7 +2,9 @@ package com.lightbc.templatej.util;
 
 import lombok.extern.slf4j.Slf4j;
 
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
 import java.util.Map;
 
 /**
@@ -57,10 +59,13 @@ public class EntityUtil<T> {
      * 获取实例对象
      *
      * @return 实例对象
-     * @throws IllegalAccessException e
-     * @throws InstantiationException e
+     * @throws NoSuchMethodException     e
+     * @throws IllegalAccessException    e
+     * @throws InvocationTargetException e
+     * @throws InstantiationException    e
      */
-    private T getInstance() throws IllegalAccessException, InstantiationException {
-        return this.tClass.newInstance();
+    private T getInstance() throws NoSuchMethodException, IllegalAccessException, InvocationTargetException, InstantiationException {
+        Constructor<?> constructor = this.tClass.getConstructor();
+        return (T) constructor.newInstance();
     }
 }

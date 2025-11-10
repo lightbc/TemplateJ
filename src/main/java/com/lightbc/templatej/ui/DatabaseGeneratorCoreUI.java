@@ -1,11 +1,7 @@
 package com.lightbc.templatej.ui;
 
-import com.alibaba.fastjson.JSON;
 import com.intellij.openapi.module.Module;
-import com.intellij.openapi.roots.ModuleRootManager;
 import com.intellij.openapi.ui.TextFieldWithBrowseButton;
-import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.PsiPackage;
 import com.lightbc.templatej.annotation.Text;
 import com.lightbc.templatej.entity.Language;
 import com.lightbc.templatej.reflection.LoadLanguage;
@@ -14,9 +10,7 @@ import lombok.Data;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * 生成器核心面板
@@ -43,8 +37,8 @@ public class DatabaseGeneratorCoreUI {
     @Text
     private JLabel generatorTemplateTitle;
     private JPanel templatesPanel;
-    // 选择模块名称
-    private String moduleName;
+    // 选择模块
+    private Module module;
     // 包选择
     private TextFieldWithBrowseButton packageBtn;
     // 保存路径选择
@@ -59,7 +53,7 @@ public class DatabaseGeneratorCoreUI {
     }
 
     public DatabaseGeneratorCoreUI(String moduleName) {
-        this.moduleName = moduleName;
+        this.module = ProjectUtil.getModule(moduleName);
         this.templateUtil = TemplateUtil.getInstance().loadConfig();
         init();
     }
@@ -153,15 +147,19 @@ public class DatabaseGeneratorCoreUI {
      */
     private void addPackageListener() {
         this.packageBtn.addActionListener(e -> {
-            PackageChooseUI ui = new PackageChooseUI(this.moduleName);
+            PackageChooseUI ui = new PackageChooseUI(this.module);
             DialogUtil dialog = new DialogUtil();
             int re = dialog.showDialog(Language.getInstance().getSelectPackage(), ui.getMainPanel(), OsUtil.getWidth() * 3 / 10, OsUtil.getHeight() * 4 / 10);
             if (re == 0) {
                 this.packageBtn.setText(ui.getPackage());
                 String savePath = ui.getPackageDirPath();
+                // 默认显示保存路径
+                String showPath = ProjectUtil.getModulePath(this.module);
+                // 选择包的完整路径
                 if (StringUtil.isNotEmpty(savePath)) {
-                    this.saveBtn.setText(savePath);
+                    showPath = savePath;
                 }
+                this.saveBtn.setText(showPath);
             }
         });
     }
@@ -190,7 +188,7 @@ public class DatabaseGeneratorCoreUI {
      * 加载选择模块路径
      */
     private void loadModulePath() {
-        String modulePath = ProjectUtil.getModulePath(this.moduleName);
+        String modulePath = ProjectUtil.getModulePath(this.module);
         if (StringUtil.isNotEmpty(modulePath)) {
             this.saveBtn.setText(modulePath);
             this.modulePath = modulePath;

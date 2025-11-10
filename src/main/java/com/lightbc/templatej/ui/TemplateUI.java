@@ -605,9 +605,29 @@ public class TemplateUI implements EditorTypeConstant {
     private void addEditorListener() {
         this.editorUtil.getEditor().addEditorMouseListener(new EditorMouseListener() {
             @Override
+            public void mousePressed(@NotNull EditorMouseEvent event) {
+
+            }
+
+            @Override
+            public void mouseClicked(@NotNull EditorMouseEvent event) {
+
+            }
+
+            @Override
             public void mouseReleased(@NotNull EditorMouseEvent event) {
                 // 显示菜单
                 editorUtil.showPopupMenu(event, true);
+            }
+
+            @Override
+            public void mouseEntered(@NotNull EditorMouseEvent event) {
+
+            }
+
+            @Override
+            public void mouseExited(@NotNull EditorMouseEvent event) {
+
             }
         });
     }

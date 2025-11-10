@@ -1,5 +1,6 @@
 package com.lightbc.templatej.ui;
 
+import com.intellij.openapi.module.Module;
 import com.intellij.openapi.vfs.VirtualFile;
 import com.lightbc.templatej.renderer.DefaultTreeRenderer;
 import com.lightbc.templatej.util.IconUtil;
@@ -21,11 +22,11 @@ public class PackageChooseUI {
     private JPanel mainPanel;
     private JTree packageTree;
     private JTextField selectPackage;
-    private String moduleName;
+    private Module module;
     private String rootPath;
 
-    public PackageChooseUI(String moduleName) {
-        this.moduleName = moduleName;
+    public PackageChooseUI(Module module) {
+        this.module = module;
         init();
     }
 
@@ -42,7 +43,7 @@ public class PackageChooseUI {
      * 加载包文件树
      */
     private void loadTree() {
-        VirtualFile vf = PackageUtil.getRootPackageVirtualFile(this.moduleName);
+        VirtualFile vf = PackageUtil.getRootPackageVirtualFile(this.module);
         this.rootPath = Objects.nonNull(vf) ? vf.getParent().getPath() : null;
         DefaultTreeModel model = PackageUtil.getPackageTreeModel(vf);
         // 设置渲染器节点默认图标

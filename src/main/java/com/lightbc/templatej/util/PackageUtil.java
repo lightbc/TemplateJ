@@ -20,15 +20,13 @@ public class PackageUtil {
     /**
      * 获取包根目录路径虚拟文件对象
      *
-     * @param moduleName 模块名称
+     * @param module 模块对象
      * @return 虚拟文件对象
      */
-    public static VirtualFile getRootPackageVirtualFile(String moduleName) {
-        if (StringUtil.isNotEmpty(moduleName)) {
+    public static VirtualFile getRootPackageVirtualFile(Module module) {
+        if (Objects.nonNull(module)) {
             String pkRootName = getPackageRootDirName();
             if (StringUtil.isNotEmpty(pkRootName)) {
-                // 获取模块对象
-                Module module = ProjectUtil.getModule(moduleName);
                 // 获取模块下资源文件对象
                 VirtualFile[] vfs = ModuleRootManager.getInstance(module).getSourceRoots();
                 if (vfs.length > 0) {

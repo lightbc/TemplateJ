@@ -1,7 +1,5 @@
 package com.lightbc.templatej.util;
 
-import org.apache.commons.lang3.StringUtils;
-
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -66,7 +64,7 @@ public class ToolsUtil {
      * @return string 首字母小写
      */
     public String toLowerCamelCase(String s) {
-        return StringUtils.uncapitalize(s);
+        return Character.toLowerCase(s.charAt(0)) + s.substring(1);
     }
 
     /**
@@ -76,7 +74,7 @@ public class ToolsUtil {
      * @return string 首字母大写
      */
     public String toUpperCamelCase(String s) {
-        return StringUtils.capitalize(s);
+        return Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
     /**

@@ -5,7 +5,6 @@ import com.intellij.openapi.module.ModuleManager;
 import com.intellij.openapi.module.ModuleUtil;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.project.ProjectManager;
-import com.intellij.openapi.vfs.VirtualFile;
 import com.intellij.openapi.wm.WindowManager;
 import lombok.extern.slf4j.Slf4j;
 
@@ -55,14 +54,14 @@ public class ProjectUtil {
     /**
      * 获取模块路径
      *
-     * @param moduleName 模块名称
+     * @param module 模块对象
      * @return 模块路径
      */
-    public static String getModulePath(String moduleName) {
-        Module module = getModule(moduleName);
-        VirtualFile vf = module.getModuleFile();
-        VirtualFile pvf = Objects.nonNull(vf) ? vf.getParent() : null;
-        return Objects.nonNull(pvf) ? pvf.getPath() : null;
+    public static String getModulePath(Module module) {
+        if (Objects.isNull(module)) {
+            return null;
+        }
+        return ModuleUtil.getModuleDirPath(module);
     }
 
     /**
