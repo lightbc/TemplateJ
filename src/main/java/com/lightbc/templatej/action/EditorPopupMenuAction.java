@@ -18,8 +18,6 @@ import java.util.Objects;
  * 编辑器菜单功能项
  */
 public class EditorPopupMenuAction extends AnAction implements TemplatePropConstant {
-    // 文件名称
-    private String fileName;
     // 菜单项功能类型
     private int type;
     // 编辑器对象
@@ -31,12 +29,6 @@ public class EditorPopupMenuAction extends AnAction implements TemplatePropConst
         this.type = type;
     }
 
-    public EditorPopupMenuAction(String text, Editor editor, Integer type, String fileName) {
-        super(text);
-        this.fileName = fileName;
-        this.editor = editor;
-        this.type = type;
-    }
 
     @Override
     public void actionPerformed(@NotNull AnActionEvent anActionEvent) {
@@ -78,7 +70,7 @@ public class EditorPopupMenuAction extends AnAction implements TemplatePropConst
         String exportDir = FileUtil.getSingleDir();
         if (StringUtil.isNotEmpty(exportDir)) {
             // 组合完整文件导出路径，处理文件名称中的模板类型拓展名称
-            String filePath = exportDir + File.separator + this.fileName.substring(0, this.fileName.lastIndexOf(StringUtil.getDot()));
+            String filePath = exportDir + File.separator + StringUtil.getUUID();
             // 获取编辑器文本内容
             String content = this.editor.getDocument().getText();
             // 导出内容

@@ -4,17 +4,13 @@ import com.intellij.openapi.actionSystem.ActionGroup;
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
-import com.intellij.openapi.vfs.VirtualFile;
 import com.lightbc.templatej.action.EditorPopupMenuAction;
 import com.lightbc.templatej.constant.DefaultParamsConstant;
 import com.lightbc.templatej.constant.TemplatePropConstant;
 import com.lightbc.templatej.entity.Language;
-import com.lightbc.templatej.util.StringUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
 
 /**
  * 编辑器右键菜单
@@ -56,12 +52,8 @@ public class EditorPopupMenuActionGroup extends ActionGroup implements TemplateP
      * @return 菜单项
      */
     public static AnAction[] getExportEditorMenuActions(Editor editor) {
-        // 获取编辑器文档虚拟文件对象
-        VirtualFile vf = FileDocumentManager.getInstance().getFile(editor.getDocument());
-        // 文件名称（用于导出文件默认文件名称）
-        String fileName = Objects.nonNull(vf) ? vf.getName() : StringUtil.getUUID();
         // 导出
-        EditorPopupMenuAction export = new EditorPopupMenuAction(Language.getInstance().getExport(), editor, EXPORT_TYPE, fileName);
+        EditorPopupMenuAction export = new EditorPopupMenuAction(Language.getInstance().getExport(), editor, EXPORT_TYPE);
         return new AnAction[]{export};
     }
 

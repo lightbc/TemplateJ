@@ -70,6 +70,9 @@ public class PackageUtil {
         if (Objects.isNull(vf)) {
             return parentNode;
         }
+        if (!vf.isDirectory()) {
+            return parentNode;
+        }
         VirtualFile[] vfs = vf.getChildren();
         if (Objects.isNull(vfs) || vfs.length == 0) {
             return parentNode;
