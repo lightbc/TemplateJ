@@ -1,0 +1,44 @@
+#set($date=$tools.getDate())
+
+#set($baseExceptionAspectName="BaseExceptionAspect")
+#set($baseExceptionName="BaseException")
+#set($resultName="Result")
+
+## 首字母大写表名
+#set($tableName=$tools.toUpperCamelCase($table.name,"_"))
+
+##  文件名称
+#set($serviceName=$tools.append($tableName,"Service"))
+#set($mapperName=$tools.append($tableName,"Dao"))
+#set($serviceImplName=$tools.append($tableName,"ServiceImpl"))
+
+## 主键处理
+#foreach($item in $table.dataMap)
+## 主键
+    #if($item.columnKey && $item.columnKey == "PRI")
+        #set($opk=$item.columnKey)
+        #set($pk=$tools.toLowerCamelCase($opk,"_"))
+    ## 主键类型
+        #if($javaType.containsKey($item.dataType))
+            #set($typeVal=$javaType[$item.dataType])
+            #if($typeVal)
+                #set($index=$tools.lastIndexOf($typeVal,".") + 1)
+                #set($pkType=$tools.substring($typeVal,$index))
+            #end
+        #end
+    #else
+        #set($pk="id")
+        #set($pkType="String")
+        #set($opk="id")
+    #end
+#end
+
+## 引用包路径
+#set($controllerPackagePath=$tools.append($packagePath,".controller"))
+#set($daoPackagePath=$tools.append($packagePath,".dao"))
+#set($entityPackagePath=$tools.append($packagePath,".entity"))
+#set($servicePackagePath=$tools.append($packagePath,".service"))
+#set($serviceImplPackagePath=$tools.append($packagePath,".service.impl"))
+#set($resultPackagePath=$tools.append($packagePath,".res"))
+#set($aspectPackagePath=$tools.append($packagePath,".aspect"))
+#set($baseExceptionPackagePath=$tools.append($packagePath,".exception"))

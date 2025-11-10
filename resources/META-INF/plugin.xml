@@ -1,0 +1,102 @@
+<idea-plugin>
+    <id>com.lightbc.templatej</id>
+    <name>TemplateJ</name>
+    <version>2.0.0</version>
+    <vendor email="lightbc@163.com" url="https://www.cnblogs.com/lightbc">lightbc</vendor>
+
+    <description>
+        <![CDATA[English Description:<br/>
+        TemplateJ offers solutions to simplify repetitive work. <br/>
+        Supports template engines such as FreeMarker and Velocity. <br/>
+        Supports the generation of database interfaces for MySQL, Oracle, SQL Server, etc.<br/>
+        Supports custom template generation. <br/>
+        Support for using external JDBC driver packages is provided.<br/>
+        Supports multiple languages.<br/>
+
+        中文描述：<br/>
+        TemplateJ提供重复工作简化解决方案。<br/>
+        支持FreeMarker、Velocity等模板引擎。<br/>
+        支持MySQL、Oracle、SQL Server等数据库接口生成。<br/>
+        支持自定义模板生成。<br/>
+        支持使用外部JDBC驱动包。<br/>
+        支持多语言。<br/>
+        ]]>
+    </description>
+
+    <change-notes>
+        <![CDATA[
+        <h3>2.0.0-release</h3>
+        Conduct a large-scale refactoring and functional upgrade optimization based on the basic functions of TemplateJ 1.0.<br/>
+        Support more development tools (e.g., IDEA Ultimate Edition, Community Edition).<br/>
+        Provide additional support and function expansion.<br/>
+        Template engine data model viewing.<br/>
+        Support the import of external JDBC packages.<br/>
+        Support more databases.<br/>
+        Multi-language support.<br/>
+
+        <h3>2.0.0-release</h3>
+        1、在TemplateJ1.0版基础功能上进行大规模的重构与功能升级优化。<br/>
+        2、支持更多开发工具（列如：IDEA专业版、社区版）。<br/>
+        3、提供更多支持与功能拓展。<br/>
+        4、模板引擎数据模型查看。<br/>
+        5、支持外部JDBC包导入。<br/>
+        6、支持更多数据库。<br/>
+        7、多语言支持。<br/>
+        ]]>
+    </change-notes>
+
+    <!-- please see https://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/build_number_ranges.html for description -->
+    <idea-version since-build="173.0"/>
+
+    <!-- please see https://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/plugin_compatibility.html
+         on how to target different products -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Add your extensions here -->
+        <!-- 右侧侧边栏 -->
+        <toolWindow id="TemplateJ DataBase" anchor="right"
+                    factoryClass="com.lightbc.templatej.factory.RightToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <!-- Add your actions here -->
+        <!-- 主菜单 -->
+        <group id="MainMenuActionGroup" text="TemplateJ" popup="true">
+            <!-- 父级菜单 -->
+            <add-to-group group-id="ToolsMenu" anchor="first"/>
+            <!-- 模板编辑 -->
+            <action id="TemplateAction" class="com.lightbc.templatej.action.TemplateAction" text="Template"
+                    description="模板编辑"/>
+            <!-- 分隔符 -->
+            <separator/>
+            <!-- 导入 -->
+            <action id="ImportAction" class="com.lightbc.templatej.action.ImportAction" text="Import" description="导入"/>
+            <!-- 导出 -->
+            <action id="ExportAction" class="com.lightbc.templatej.action.ExportAction" text="Export" description="导出"/>
+            <!-- 分隔符 -->
+            <separator/>
+        </group>
+        <!-- 语言 -->
+        <group id="LanguageActionGroup" class="com.lightbc.templatej.action.group.LanguageActionGroup" text="Language"
+               popup="true"
+               description="语言列表">
+            <add-to-group group-id="MainMenuActionGroup" anchor="last"/>
+        </group>
+        <!-- 应用程序 -->
+        <group id="AppActionGroup">
+            <separator/>
+            <add-to-group group-id="MainMenuActionGroup" anchor="last"/>
+            <!-- 设置 -->
+            <action id="SettingsAction" class="com.lightbc.templatej.action.SettingsAction" text="Settings"
+                    description="设置"/>
+            <!-- 帮助 -->
+            <action id="HelpAction" class="com.lightbc.templatej.action.HelpAction" text="Help" description="帮助"/>
+        </group>
+        <!-- 模板编辑主编辑器右键功能菜单 -->
+        <group id="EditorPopupMenuActionGroup" class="com.lightbc.templatej.action.group.EditorPopupMenuActionGroup">
+            <add-to-group group-id="BasicEditorPopupMenu" anchor="first"/>
+        </group>
+    </actions>
+
+</idea-plugin>

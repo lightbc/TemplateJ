@@ -1,0 +1,13 @@
+$generator.setFileName($baseExceptionName)
+#set($savePath=$generator.setSavePath("/exception"))
+package ${baseExceptionPackagePath};
+
+public class ${baseExceptionName} extends RuntimeException {
+    public ${baseExceptionName}(String msg) {
+        super(msg);
+    }
+
+    public ${baseExceptionName}(String msg, Object... args) {
+        super(String.format(msg, args));
+    }
+}

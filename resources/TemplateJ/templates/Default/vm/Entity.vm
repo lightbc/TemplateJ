@@ -1,0 +1,28 @@
+$generator.setFileName($tableName)
+#set($savePath=$generator.setSavePath("/entity"))
+
+package ${entityPackagePath};
+
+import lombok.Data;
+import java.util.Date;
+
+/**
+* @Description ${tableName} table entity
+* @Author ${author}
+* @Date ${date}
+* @Since ${version}
+*/
+@Data
+public class ${tableName}{
+
+#foreach($item in $table.dataMap)
+    #if($item.columnName && $item.columnComment && !$item.columnComment.isEmpty())
+    /** ${item.columnComment} */
+    #end
+    #set($typeVal=$javaType[$tools.toLowerCase($item.dataType)])
+    #set($index=$tools.lastIndexOf($typeVal,".") + 1)
+    #set($type=$tools.substring($typeVal,$index))
+    private ${type} ${tools.toLowerCamelCase($item.columnName,"_")};
+#end
+
+}

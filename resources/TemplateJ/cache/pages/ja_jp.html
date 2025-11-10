@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <style type="text/css">
+			* {
+				padding: 0;
+				margin: 0;
+			}
+
+			h2{
+			    font-size: 28px;
+			}
+
+			h3{
+			    font-size: 24px;
+			}
+
+			body{
+                color:#F0F0E1;
+                font-family: Arial Unicode MS;
+			}
+
+			.txt {
+				margin-left: 20px;
+			}
+
+			#six a {
+				text-decoration: none;
+				font-size: 22px;
+				color: #2D7887;
+			}
+
+			p,
+			li {
+				margin: 5px 0;
+				font-size: 16px;
+			}
+
+			li{
+				list-style-type: disc;
+			}
+
+    </style>
+</head>
+<body>
+<div id="one">
+    <h2>一、プラグインの説明</h2>
+    <div class="txt">
+        <p>
+            TemplateJは、反復作業のシンプル化ソリューションを提供します。
+        </p>
+        <p>
+            FreeMarker、Velocityなどのテンプレートエンジンをサポートします。
+        </p>
+        <p>
+            MySQL、Oracle、SQL Serverなどのデータベースインターフェイス生成をサポートします。
+        </p>
+        <p>
+            カスタムテンプレート生成をサポートします。
+        </p>
+        <p>
+            外部JDBCドライバパックの使用をサポートします。
+        </p>
+        <p>
+            多言語をサポートします。
+        </p>
+    </div>
+</div>
+
+<div id="two">
+    <h2>二、機能紹介</h2>
+    <div class="txt">
+        <div>
+            <h3>2.1テンプレート編集</h3>
+            <p>1、テンプレートを編集・修正する。 </p>
+            <p>2、テンプレートグループ/テンプレートファイルを追加する(同じテンプレートグループは同じテンプレートエンジンを使用する)。 </p>
+            <p>3、デフォルト以外のテンプレートグループ名を編集し、テンプレートファイル名を編集する。 </p>
+            <p>4、テンプレートグループ/テンプレートファイルをコピーする。 </p>
+            <p>5、デフォルト以外のテンプレートグループを削除し、テンプレートファイルを削除する。 </p>
+            <p>6、Java型マッピング関係を追加/削除する。 </p>
+            <p>7、Jdbc型マッピング関係を追加/削除する。 </p>
+            <p>8、APIインタフェースドキュメントテンプレートを編集する。 </p>
+            <p>9、グローバル共通構成コードを編集する。 </p>
+            <p>10、テンプレートをリセットする。 </p>
+            <p>
+                <img width="900" height="500" src="../images/template.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.2テンプレートプレビュー</h3>
+            <p>1、デフォルトテンプレート効果プレビュー/カスタムテンプレートファイル効果プレビュー。 </p>
+            <p>2、カスタムテンプレートプレビューでは、現在のテンプレートファイルに、カスタムエフェクトプリセットプロパティコードを追加する必要があります。 </p>
+            <p>3、カスタムテンプレートは外部データ(Json形式)をインポートできます。 </p>
+            <p>
+                <img width="900" height="500" src="../images/preview.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.3 APIインタフェース文書のプレビュー</h3>
+            <p>デフォルトテンプレートのプレビュー時にデータテーブルを選択すると、インタフェース生成後にドッキングに使用するインタフェース文書情報をプレビューできます。 </p>
+            <p>
+                <img width="900" height="500" src="../images/API_preview.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.4テンプレート・エンジン・データ・モデル表示</h3>
+            <p>デフォルトのテンプレートプレビュー時にデータテーブルを右クリックすると、現在のプレビュー時に使用したデータモデル情報が表示されます。 </p>
+            <p>
+                <img width="900" height="500" src="../images/data_model.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.5テンプレートインポート/エクスポート</h3>
+            <p>1、テンプレートをインポートし、外部テンプレートをプラグインにインポートして使用する(例えば、クロスマシン開発時)。 </p>
+            <p>2、テンプレート書き出し、プラグインで編集したテンプレート情報を書き出し、他のマシンで開発するときに使用する。 </p>
+            <p>
+                <img width="900" height="500" src="../images/export_import.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.6言語切り替え</h3>
+            <p>1、プラグインは多言語機能をサポートする(仮サポート:中、英、日、韓)。 </p>
+            <p>2、友情のヒント:言語が文字化けしている場合は、適切なフォントを選択してください。 </p>
+            <p>
+                <img width="900" height="500" src="../images/language.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.7設置</h3>
+            <p>1、作者情報を編集する。 </p>
+            <p>2、バージョン情報を編集する。 </p>
+            <p>3、キャッシュディレクトリファイルを整理する。 </p>
+            <p>4、プラグインをリセットする(プラグインルートキャッシュファイルをクリアし、プラグイン使用中はすべて再キャッシュする)。 </p>
+            <p>
+                <img width="900" height="500" src="../images/settings.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.8データベース接続</h3>
+            <p>1、データベースに接続し、関連生成のためのデータ情報を取得する。 </p>
+            <p>2、MySQL、Oracle、SQL Serverデータベースを一時的にサポートする。 </p>
+            <p>3、異なる種類のデータベース、デフォルトのドライバとドライバパックのリストを提供して、選択して使用する。 </p>
+            <p>4、接続が成功したかどうかをテストし、データベースが接続できるようになったら、[Ok]をクリックして接続を確認し、関連データ情報を取得する。 </p>
+            <p>
+                <img width="900" height="500" src="../images/database_connect.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.9外部駆動</h3>
+            <p>1、外部ドライバパックの導入をサポートする。 </p>
+            <p>2、データ接続パネルでデータベースタイプを選択し、[Driver]をクリックし、ドライバ追加パネルに入ると、現在のデータベースタイプ接続のためのドライバパックをインポートできます。 </p>
+            <p>3、導入パネルの店頭[+]ボタンを駆動する場合、外部ドライバーパッケージを導入する。 </p>
+            <p>4、インポートパネルのお店の[-]ボタンを押すと、選択したドライバパックとそのドライバパックに関する情報が削除されます。 </p>
+            <p>
+                <img width="900" height="500" src="../images/import_jar.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.10データベース接続編集</h3>
+            <p>1、ルートノードを左クリックすると、選択したデータベース情報のみが表示されます。 </p>
+            <p>2、ルートノードを右クリックすると、その接続を削除できます。 </p>
+            <p>3、データテーブルノードを右クリックすると、データテーブルインタフェースの生成操作ができます。 </p>
+            <p>
+                <img width="900" height="500" src="../images/database_operate.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.11ジェネレータ(マルチモジュール対応(</h3>
+            <p>1、データインタフェース及び汎用開発ドッキング文書の生成に用いる。 </p>
+            <p>2、マルチモードプロジェクトの個性的な配置生成をサポートする。 </p>
+            <p>3、マルチテンプレートのタイプ選択をサポートする。 </p>
+            <p>4、単表/多表一括データインタフェース生成をサポートする。 </p>
+            <p>
+                <img width="900" height="500" src="../images/generator.gif">
+            </p>
+        </div>
+    </div>
+</div>
+
+<div id="three">
+    <h2>三、内蔵変数</h2>
+    <div class="txt">
+        <ol>
+            <li>${author}:著者</li>
+            <li>${version}:バージョン</li>
+            <li>${rootPath}:プロジェクトルート</li>
+            <li>${packagePath}:パケットパス</li>
+            <li>${data}:インポートされた外部データ(Jsonオブジェクト/JsonArrayオブジェクト)</li>
+            <li>
+                ${generator}
+                <ul>
+                    <li>${generator.setSavePath(string)}:プロジェクトで生成された保存ディレクトリ名をテンプレートに設定する</li>
+                    <li>${generator.getSavePath()}:テンプレート生成後のプロジェクトでの保存ディレクトリ名を取得する</li>
+                </ul>
+            </li>
+            <li>
+                ${table}
+                <ul>
+                    <li>${table.name}:データテーブル名</li>
+                    <li>${table.schemaName}:データテーブルがあるデータベース名</li>
+                    <li>${table.comment}:データテーブルコメント</li>
+                    <li>
+                        ${table.dataMap.get(index)}:配列をトラバースする(index:配列添字)。
+                        <ul>
+                            <li>${table.dataMap.get(index).columnType}:データ列タイプ</li>
+                            <li>${table.dataMap.get(index).dataType}:データ型</li>
+                            <li>${table.dataMap.get(index).columnComment}:フィールドコメント</li>
+                            <li>${table.dataMap.get(index).columnKey}:フィールドタイプ(PRI-主キータイプ)</li>
+                            <li>${table.dataMap.get(index).columnName}:フィールド名</li>
+                            <li>${table.dataMap.get(index).characterName}:フィールドエンコーディングフォーマット</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li>${javaType}:Javaとフィールドデータベースタィプマッピング(column-java)</li>
+            <li>${jdbcType}:Jdbcとフィールドデータベースタィプマッピング(column-jdbc)</li>
+            <li>
+                ${tools}
+                <ul>
+                    <li>${tools.toLowerCamelcase(string s，String ch)}:小さなコブを回す(s:文字列を処理する、ch:区切り文字)</li>
+                    <li>${tools.toUpperCamelcase(string s，String ch)}:大きなコブを回す(s:文字列を処理する、ch:区切り文字)</li>
+                    <li>${tools.split(string s，String ch)}:文字列配列(s:処理文字列，ch:区切り文字)</li>
+                    <li>${Tools.toUpperCamelcase(list&lt; String&gt; arr):大きなコブを回す(arr:文字列配列)</li>
+                    <li>${tools.toLowerCamelcase(string s)}:頭文字小文字</li>
+                    <li>${tools.toUpperCamelcase(string s)}:頭文字大文字</li>
+                    <li>${tools.toLowercase(string s)}:小文字をすべて変える</li>
+                    <li>${tools.toUppercase(string s)}:オールキャップス</li>
+                    <li>${tools.removeSuffix(string s，String chs)}:文字列接尾辞の削除(s:文字列の処理，chs:接尾辞文字列)</li>
+                    <li>${tools.removePrefix(string s，String chs)}:文字列接頭辞を削除する(s:処理文字列，chs:接頭辞文字列)</li>
+                    <li>${tools.replace(string s，String target，string replacement)}:文字置換(s:処理文字列、target:置換文字列、replacement:置換文字列) </li>
+                    <li>${Tools.append(string...ss)}:文字列のつなぎ合わせ</li>
+                    <li>${tools.substring(string s，int beginIndex)}:文字列切り出し(s:文字列の処理，beginIndex:開始添え字)</li>
+                    <li>${Tools.substring(string s，int beginIndex，int endIndex)}:文字列切り出し(s:処理文字列、beginIndex:開始添え字、endIndex:終了添え字)</li>
+                    <li>${tools.indexOf(string s，String indexChar)}:文字列に初めて添え字が現れる(s:処理文字列，indexChar:取得した添え字の文字列)</li>
+                    <li>${tools.lastIndexOf(string s，String str)}:文字列の最後に添え字が現れる(s:文字列を処理し、str:添え字を取得する文字列)</li>
+                    <li>${tools.getDate()}:デフォルトのフォーマットを取得する時刻</li>
+                    <li>${tools.getDate(string pattern)}:指定したフォーマットを取得する時刻(pattern:フォーマットルール)</li>
+                    <li>${tools.serial()}:19桁のシリアル番号を生成する（現在のタイムスタンプ+乱数</li>
+                    <li>${tools.uuid()}：UUIDを生成する</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div id="four">
+    <h2>四、プラグインプロパティ</h2>
+    <div class="txt">
+        <ol type="1">
+            <li>
+                <p>
+                    カスタムテンプレートプレビュー(書式:### TemplateJ-Custom-Preview:[true|false])
+                </p>
+                <p>
+                    <img width="900" height="500" src="../images/custom_preview.gif">
+                </p>
+            </li>
+            <li>
+                <p>
+                    グローバル構成コード無視(形式:### TemplateJ-Exclude-Global:[true|false])
+                </p>
+                <p>
+                    <img width="900" height="500" src="../images/exclude_global.gif">
+                </p>
+            </li>
+            <li>
+                <p>
+                    カスタム数ソース参照、単一のJSONデータファイル(形式:### TemplateJ-Source:[JSON形式ファイルパス])
+                </p>
+                <p>
+                    <img width="900" height="500" src="../images/custom_data.gif">
+                </p>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div id="five">
+    <h2>五、バージョンアップ</h2>
+    <div class="txt">
+        <p>1、templatejバージョン1.0の基礎機能に大規模なリファクタリングと機能アップグレードの最適化を行う。 </p>
+        <p>2、より多くの開発ツールをサポートする(例えば、ideaprofessional版、コミュニティ版)。 </p>
+        <p>3、より多くのサポートと機能拡張を提供する。 </p>
+        <p>4、テンプレートエンジンデータモデルの表示。 </p>
+        <p>5、外部JDBCパッケージのインポートをサポートする。 </p>
+        <p>6、より多くのデータベースをサポートする。 </p>
+        <p>7、多言語サポート。 </p>
+    </div>
+</div>
+
+<div id="six">
+    <h2>六、貢献者</h2>
+    <div class="txt">
+        <span>
+             <a href="https://www.cnblogs.com/lightbc">lightbc</a>
+        </span>
+    </div>
+</div>
+</body>
+</html>

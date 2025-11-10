@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <style type="text/css">
+			* {
+				padding: 0;
+				margin: 0;
+			}
+
+			h2{
+			    font-size: 28px;
+			}
+
+			h3{
+			    font-size: 24px;
+			}
+
+			body{
+                color:#F0F0E1;
+                font-family: Arial Unicode MS;
+			}
+
+			.txt {
+				margin-left: 20px;
+			}
+
+			#six a {
+				text-decoration: none;
+				font-size: 22px;
+				color: #2D7887;
+			}
+
+			p,
+			li {
+				margin: 5px 0;
+				font-size: 16px;
+			}
+
+			li{
+				list-style-type: disc;
+			}
+		
+    </style>
+</head>
+<body>
+<div id="one">
+    <h2> I.Description of plug-in </h2>
+    <div class="txt">
+        <p>
+            TemplateJ provides a solution to simplify repetitive work.
+        </p>
+        <p>
+            Support template engines such as FreeMarker and Velocity.
+        </p>
+        <p>
+            Supports the generation of database interfaces such as MySQL, Oracle and SQL Server.
+        </p>
+        <p>
+            Support custom template generation.
+        </p>
+        <p>
+            Support the use of external JDBC driver package.
+        </p>
+        <p>
+            Support multiple languages.
+        </p>
+    </div>
+</div>
+
+<div id="two">
+    <h2> Ⅱ.Function introduction </h2>
+    <div class="txt">
+        <div>
+            <h3>2.1 template editing </h3>
+            <p>1.Edit and modify the template.</p>
+            <p>2.Add a template group/template file(the same template group uses the same template engine).</p>
+            <p>3.Edit the non-default template group name and the template file name.</p>
+            <p>4.Copy the template group/template file.</p>
+            <p>5.delete the non-default template group and delete the template file.</p>
+            <p>6.Add/delete Java type mapping relationship.</p>
+            <p>7.Add/delete Jdbc type mapping relationship.</p>
+            <p>8.edit the API interface document template.</p>
+            <p>9.Edit the global general configuration code.</p>
+            <p>10.Reset the template.</p>
+            <p>
+                <img width="900" height="500" src="../images/template.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.2 template preview </h3>
+            <p>1.Preview of default template effect/preview of custom template file effect.</p>
+            <p>2.Custom template preview requires adding custom effect preview attribute code in the current template
+                file.</p>
+            <p>3.Custom templates can import external data(Json format).</p>
+            <p>
+                <img width="900" height="500" src="../images/preview.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.3 API interface document preview </h3>
+            <p> when previewing the default template, select data table to preview the interface document information
+                used for docking after the interface is generated.</p>
+            <p>
+                <img width="900" height="500" src="../images/api_preview.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.4 template engine data model viewing </h3>
+            <p> when the default template is previewed, right-click the data table to view the data model information
+                used in the current preview.</p>
+            <p>
+                <img width="900" height="500" src="../images/data_model.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.5 template import/export </h3>
+            <p>1.template import: import external templates into plug-ins for use(such as cross-machine
+                development).</p>
+            <p>2.template export: export the template information edited by the plug-in for development on other
+                machines.</p>
+            <p>
+                <img width="900" height="500" src="../images/export_import.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.6 language switching </h3>
+            <p>1.The plug-in supports multilingual functions(temporarily: Chinese, English, Japanese and
+                Korean).</p>
+            <p>2.Friendly reminder: Please choose the appropriate font when the language is garbled.</p>
+            <p>
+                <img width="900" height="500" src="../images/language.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.7 settings </h3>
+            <p>1.Edit the author information.</p>
+            <p>2.Edit version information.</p>
+            <p>3.Clean up the cache directory file.</p>
+            <p>4.Reset the plug-in(clear the cache file in the root directory of the plug-in, and re-cache all the
+                files during the use of the plug-in).</p>
+            <p>
+                <img width="900" height="500" src="../images/settings.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.8 database connection </h3>
+            <p>1.connect to the database to obtain data information for correlation generation.</p>
+            <p>2.MySQL, Oracle and SQL Server databases are temporarily supported.</p>
+            <p>3.Different types of databases provide default drivers and driver package lists for selection.</p>
+            <p>4.test whether the connection is successful and the database can be connected.click [Ok] to confirm
+                the connection and obtain relevant data information.</p>
+            <p>
+                <img width="900" height="500" src="../images/database_connect.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.9 external drive </h3>
+            <p>1.Import of external driver package is supported.</p>
+            <p>2.Select the database type in the data connection panel, and click [Driver] to enter the driver
+                addition panel, where you can import the driver package used for the connection of the current database
+                type.</p>
+            <p>3.When the Store [+] button in the import panel is driven, the external driver package will be
+                imported.</p>
+            <p>4.When the Store [-] button in the import panel is driven, the relevant information of the selected
+                driver package and the driver package will be deleted.</p>
+            <p>
+                <img width="900" height="500" src="../images/import_jar.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.10 Database Connection Editing </h3>
+            <p>1.When left-clicking the root node, only the selected database information can be displayed.</p>
+            <p>2.When you right-click the root node, you can delete the connection.</p>
+            <p>3.When you right-click the data table node, you can generate the data table interface.</p>
+            <p>
+                <img width="900" height="500" src="../images/database_operate.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.11 generator(multi-module support) </h3>
+            <p>1.It is used to generate data interface and general development docking documents.</p>
+            <p>2.Support personality configuration generation of multi-module projects.</p>
+            <p>3.Support multi-template type selection.</p>
+            <p>4.Support single-table/multi-table batch data interface generation.</p>
+            <p>
+                <img width="900" height="500" src="../images/generator.gif">
+            </p>
+        </div>
+    </div>
+</div>
+
+<div id="three">
+    <h2> III.Built-in variables </h2>
+    <div class="txt">
+        <ol>
+            <li>${author}: author</li>
+            <li>${version}: version</li>
+            <li>${rootPath}: project root directory</li>
+            <li>${packagePath}: package path</li>
+            <li>${data}: imported external data(Json object /JsonArray object)</li>
+            <li>
+                ${generator}
+                <ul>
+                    <li>${generator.setSavePath(string)}: set the name of the saved directory generated by the template under the project</li>
+                    <li>${generator.getSavePath()}: get the name of the saved directory under the project after template generation</li>
+                </ul>
+            </li>
+            <li>
+                ${table}
+                <ul>
+                    <li>${table.name}: name of data table</li>
+                    <li>${table.schemaName}: the name of the database where the data table is located</li>
+                    <li>${table.comment}: remarks of data sheet</li>
+                    <li>
+                        ${table.dataMap.get(index)}: Traverse the array(index: array index).
+                        <ul>
+                            <li>${table.dataMap.get(index).columnType}: data column type</li>
+                            <li>${table.dataMap.get(index).dataType}: data type</li>
+                            <li>${table.dataMap.get(index).column comment}: field remarks</li>
+                            <li>${table.dataMap.get(index).columnKey}: field type(PRI- primary key type)</li>
+                            <li>${table.dataMap.get(index).columnName}: field name</li>
+                            <li>${table.dataMap.get(index).characterName}: field coding format</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li>${javaType}: Java and field database type mapping(column-java)</li>
+            <li>${jdbcType}: JDBC and field database type mapping(column-jdbc)</li>
+            <li>
+                ${tools}
+                <ul>
+                    <li>${tools.toLowerCamelcase(string s s, string ch)}: turn to small hump(s: handle string s, ch: separator)</li>
+                    <li>${tools.toUpperCamelcase(string s s, string ch)}: turn to a big hump(s: handle string s, ch: separator)</li>
+                    <li>${tools.split(string s s, string ch)}: string array(s: processing string s, ch: delimiter)</li>
+                    <li>${tools.toUpperCamelCase(List&lt; String&gt; Arr)}: turn to big hump(arr: string array)</li>
+                    <li>${tools.toLowerCamelcase(string s s)}: initial is lowercase</li>
+                    <li>${tools.toUpperCamelcase(string s s)}: capitalized</li>
+                    <li>${tools.toLowercase(string s s)}: all lowercase</li>
+                    <li>${tools.toUppercase(string s s)}: capitalization</li>
+                    <li>${tools.removeSuffix(string s s, string chs)}: remove the suffix of string(s: processing string, CHS: suffix string)</li>
+                    <li>${tools.removePrefix(string s s, string chs)}: remove the string prefix(s: processing string, CHS: prefix string)</li>
+                    <li>${tools.replace(String s, String target, String replacement)}: character replacement(s: processing string, target: replaced string, replacement: replacement string)</li>
+                    <li>${tools.append(string ...ss)}: string splicing</li>
+                    <li>${tools.substring(string s, int beginIndex)}: string truncation(s: processing string s, begin index: starting subscript)</li>
+                    <li>${tools.substring(String s, int beginIndex, int endIndex)}: string interception(s: processing string, beginIndex: start subscript, end index: end subscript)</li>
+                    <li>${tools.indexOf(string s s, string indexChar)}: the first subscript of a string(s: processing the string, index char: getting the subscript string)</li>
+                    <li>${tools.lastIndexOf(string s s, string str)}: the last subscript of a string(s:processing the string, str: getting the subscript)</li>
+                    <li>${tools.getDate()}: time to get the default format</li>
+                    <li>${tools.getDate(string pattern)}: time to get the specified format(pattern: format rule)</li>
+                    <li>${tools.serial()}: generate a 19-bit serial number(current timestamp+random number)</li>
+                    <li>${tools.uuid()}: generate UUID</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div id="four">
+    <h2> Ⅳ.plug-in properties </h2>
+    <div class="txt">
+        <ol type="1">
+            <li>
+                <p>
+                    Custom template preview(format:### TemplateJ-Custom-Preview: [true | false])
+                </p>
+                <p>
+                    <img width="900" height="500" src="../images/custom_preview.gif">
+                </p>
+            </li>
+            <li>
+                <p>
+                    Global configuration code ignored(format:### TemplateJ-Exclude-Global: [true | false])
+                </p>
+                <p>
+                    <img width="900" height="500" src="../images/exclude_global.gif">
+                </p>
+            </li>
+            <li>
+                <p>
+                    Custom data source reference, single JSON data file(format:### TemplateJ-Source: [JSON format file path])
+                </p>
+                <p>
+                    <img width="900" height="500" src="../images/custom_data.gif">
+                </p>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div id="five">
+    <h2> V.Version update </h2>
+    <div class="txt">
+        <p>1.Carry out large-scale reconstruction, function upgrade and optimization on the basic functions of
+            TemplateJ1.0.</p>
+        <p>2.Support more development tools(e.g.IDEA professional edition, community edition).</p>
+        <p>3.Provide more support and function expansion.</p>
+        <p>4.View the data model of the template engine.</p>
+        <p>5.Support external JDBC package import.</p>
+        <p>6.Support more databases.</p>
+        <p>7.Multilingual support.</p>
+    </div>
+</div>
+
+<div id="six">
+    <h2> VI.Contributors </h2>
+    <div class="txt">
+        <span>
+             <a href="https://www.cnblogs.com/lightbc">lightbc</a>
+        </span>
+    </div>
+</div>
+</body>
+</html>

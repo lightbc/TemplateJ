@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <style type="text/css">
+			* {
+				padding: 0;
+				margin: 0;
+			}
+
+			h2{
+			    font-size: 28px;
+			}
+
+			h3{
+			    font-size: 24px;
+			}
+
+			body{
+                color:#F0F0E1;
+                font-family: Arial Unicode MS;
+			}
+
+			.txt {
+				margin-left: 20px;
+			}
+
+			#six a {
+				text-decoration: none;
+				font-size: 22px;
+				color: #2D7887;
+			}
+
+			p,
+			li {
+				margin: 5px 0;
+				font-size: 16px;
+			}
+
+			li{
+				list-style-type: disc;
+			}
+		</style>
+</head>
+<body>
+<div id="one">
+    <h2>一、插件描述</h2>
+    <div class="txt">
+        <p>
+            TemplateJ提供重复工作简化解决方案。
+        </p>
+        <p>
+            支持FreeMarker、Velocity等模板引擎。
+        </p>
+        <p>
+            支持MySQL、Oracle、SQL Server等数据库接口生成。
+        </p>
+        <p>
+            支持自定义模板生成。
+        </p>
+        <p>
+            支持使用外部JDBC驱动包。
+        </p>
+        <p>
+            支持多语言。
+        </p>
+    </div>
+</div>
+
+<div id="two">
+    <h2>二、功能介绍</h2>
+    <div class="txt">
+        <div>
+            <h3>2.1 模板编辑</h3>
+            <p>1、对模板进行编辑修改。</p>
+            <p>2、新增模板组/模板文件（同一模板组使用相同模板引擎）。</p>
+            <p>3、编辑非默认模板组名称，编辑模板文件名称。</p>
+            <p>4、复制模板组/模板文件。</p>
+            <p>5、删除非默认模板组，删除模板文件。</p>
+            <p>6、新增/删除Java类型映射关系。</p>
+            <p>7、新增/删除Jdbc类型映射关系。</p>
+            <p>8、编辑API接口文档模板。</p>
+            <p>9、编辑全局通用配置代码。</p>
+            <p>10、重置模板。</p>
+            <p>
+                <img width="900" height="500" src="../images/template.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.2 模板预览</h3>
+            <p>1、默认模板效果预览/自定义模板文件效果预览。</p>
+            <p>2、自定义模板预览需要在当前模板文件中，添加自定义效果预览属性代码。</p>
+            <p>3、自定义模板可导入外部数据（Json格式）。</p>
+            <p>
+                <img width="900" height="500" src="../images/preview.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.3 API接口文档预览</h3>
+            <p>默认模板预览时，选择数据表，可预览接口生成后，用于对接的接口文档信息。</p>
+            <p>
+                <img width="900" height="500" src="../images/api_preview.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.4 模板引擎数据模型查看</h3>
+            <p>默认模板预览时，右键数据表，可查看当前预览时，使用的数据模型信息。</p>
+            <p>
+                <img width="900" height="500" src="../images/data_model.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.5 模板导入/导出</h3>
+            <p>1、模板导入，将外部模板导入插件中使用（如跨机开发时）。</p>
+            <p>2、模板导出，将插件编辑的模板信息导出，在其它机器上开发时使用。</p>
+            <p>
+                <img width="900" height="500" src="../images/export_import.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.6 语言切换</h3>
+            <p>1、插件支持多语言功能（暂支持：中、英、日、韩）。</p>
+            <p>2、友情提示：语言乱码时，请选择合适的字体。</p>
+            <p>
+                <img width="900" height="500" src="../images/language.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.7 设置</h3>
+            <p>1、编辑作者信息。</p>
+            <p>2、编辑版本信息。</p>
+            <p>3、清理缓存目录文件。</p>
+            <p>4、重置插件（清除插件根目录缓存文件，插件使用过程中全部重新缓存）。</p>
+            <p>
+                <img width="900" height="500" src="../images/settings.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.8 数据库连接</h3>
+            <p>1、连接数据库，获取用于相关生成的数据信息。</p>
+            <p>2、暂支持MySQL、Oracle、SQL Server数据库。</p>
+            <p>3、不同类型数据库，提供默认驱动与驱动包列表，用于选择使用。</p>
+            <p>4、测试连接是否成功，数据库可连接，点击[Ok]确认连接，获取相关数据信息。</p>
+            <p>
+                <img width="900" height="500" src="../images/database_connect.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.9 外部驱动</h3>
+            <p>1、支持导入外部驱动包。</p>
+            <p>2、数据连接面板中选择数据库类型，点击[Driver]，进入驱动添加面板，可导入用于当前数据库类型连接的驱动包。</p>
+            <p>3、驱动导入面板中店家[+]按钮时，导入外部驱动包。</p>
+            <p>4、驱动导入面板中店家[-]按钮时，删除选中的驱动包及该驱动包对应的相关信息。</p>
+            <p>
+                <img width="900" height="500" src="../images/import_jar.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.10 数据库连接编辑</h3>
+            <p>1、左键连接根节点时，可仅显示选择的数据库信息。</p>
+            <p>2、右键连接根节点时，可删除该条连接。</p>
+            <p>3、右键数据表节点时，可进行数据表接口生成操作。</p>
+            <p>
+                <img width="900" height="500" src="../images/database_operate.gif">
+            </p>
+        </div>
+        <div>
+            <h3>2.11 生成器（多模块支持）</h3>
+            <p>1、用于数据接口及通用开发对接文档的生成。</p>
+            <p>2、支持多模块项目个性配置生成。</p>
+            <p>3、支持多模板类型选择。</p>
+            <p>4、支持单表/多表批量数据接口生成。</p>
+            <p>
+                <img width="900" height="500" src="../images/generator.gif">
+            </p>
+        </div>
+    </div>
+</div>
+
+<div id="three">
+    <h2>三、内置变量</h2>
+    <div class="txt">
+        <ol>
+            <li>${author}：作者</li>
+            <li>${version}：版本</li>
+            <li>${rootPath}：项目根目录</li>
+            <li>${packagePath}：包路径</li>
+            <li>${data}：导入的外部数据（Json对象/JsonArray对象）</li>
+            <li>
+                ${generator}
+                <ul>
+                    <li>${generator.setSavePath(String)}：设置模板生成在工程下的保存目录名称</li>
+                    <li>${generator.getSavePath()}：获取模板生成后在工程下的保存目录名称</li>
+                </ul>
+            </li>
+            <li>
+                ${table}
+                <ul>
+                    <li>${table.name}：数据表名称</li>
+                    <li>${table.schemaName}：数据表所在数据库名称</li>
+                    <li>${table.comment}：数据表备注</li>
+                    <li>
+                        ${table.dataMap.get(index)}：遍历数组（index：数组下标）
+                        <ul>
+                            <li>${table.dataMap.get(index).columnType}：数据列类型</li>
+                            <li>${table.dataMap.get(index).dataType}：数据类型</li>
+                            <li>${table.dataMap.get(index).columnComment}：字段备注</li>
+                            <li>${table.dataMap.get(index).columnKey}：字段类型（PRI-主键类型）</li>
+                            <li>${table.dataMap.get(index).columnName}：字段名称</li>
+                            <li>${table.dataMap.get(index).characterName}：字段编码格式</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li>${javaType}：Java与字段数据库类型映射（column-java）</li>
+            <li>${jdbcType}：Jdbc与字段数据库类型映射（column-jdbc）</li>
+            <li>
+                ${tools}
+                <ul>
+                    <li>${tools.toLowerCamelCase(String s, String ch)}：转小驼峰（s：处理字符串，ch：分割符）</li>
+                    <li>${tools.toUpperCamelCase(String s, String ch)}：转大驼峰（s：处理字符串，ch：分隔符）</li>
+                    <li>${tools.split(String s, String ch)}：字符串数组（s：处理字符串，ch：分隔符）</li>
+                    <li>${tools.toUpperCamelCase(List&lt;String&gt; arr)}：转大驼峰（arr：字符串数组）</li>
+                    <li>${tools. toLowerCamelCase(String s)}：首字母小写</li>
+                    <li>${tools.toUpperCamelCase(String s)}：首字母大写</li>
+                    <li>${tools.toLowerCase(String s)}：转全小写</li>
+                    <li>${tools.toUpperCase(String s)}：转全大写</li>
+                    <li>${tools.removeSuffix(String s, String chs)}：移除字符串后缀（s：处理字符串，chs：后缀字符串）</li>
+                    <li>${tools.removePrefix(String s, String chs)}：移除字符串前缀（s：处理字符串，chs：前缀字符串）</li>
+                    <li>${tools.replace(String s, String target, String
+                        replacement)}：字符替换（s：处理字符串，target：被替代字符串，replacement：替代字符串）</li>
+                    <li>${tools.append(String... ss)}：字符串拼接</li>
+                    <li>${tools.substring(String s, int beginIndex)}：字符串截取（s：处理字符串，beginIndex：开始下标）</li>
+                    <li>${tools.substring(String s, int beginIndex, int
+                        endIndex)}：字符串截取（s：处理字符串，beginIndex：开始下标，endIndex：结束下标）</li>
+                    <li>${tools.indexOf(String s, String indexChar)}：字符串首次出现下标（s：处理字符串，indexChar：获取下标的字符串）</li>
+                    <li>${tools.lastIndexOf(String s, String str)}：字符串最后一次出现下标（s：处理字符串，str：获取下标的字符串）</li>
+                    <li>${tools.getDate()}：获取默认格式的时间</li>
+                    <li>${tools.getDate(String pattern)}：获取指定格式的时间（pattern：格式规则）</li>
+                    <li>${tools.serial()}：生成19位序列号（当前时间戳+随机数）</li>
+                    <li>${tools.uuid()}：生成UUID</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div id="four">
+    <h2>四、插件属性</h2>
+    <div class="txt">
+        <ol type="1">
+            <li>
+                <p>
+                    自定义模板预览（格式：###  TemplateJ-Custom-Preview:[true|false]）
+                </p>
+                <p>
+                    <img width="900" height="500" src="../images/custom_preview.gif">
+                </p>
+            </li>
+            <li>
+                <p>
+                    全局配置代码忽略（格式：### TemplateJ-Exclude-Global:[true|false]）
+                </p>
+                <p>
+                    <img width="900" height="500" src="../images/exclude_global.gif">
+                </p>
+            </li>
+            <li>
+                <p>
+                    自定义数源引用，单个JSON数据文件（格式：### TemplateJ-Source:[JSON格式文件路径]）
+                </p>
+                <p>
+                    <img width="900" height="500" src="../images/custom_data.gif">
+                </p>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div id="five">
+    <h2>五、版本更新</h2>
+    <div class="txt">
+        <p>1、在TemplateJ1.0版基础功能上进行大规模的重构与功能升级优化。</p>
+        <p>2、支持更多开发工具（列如：IDEA专业版、社区版）。</p>
+        <p>3、提供更多支持与功能拓展。</p>
+        <p>4、模板引擎数据模型查看。</p>
+        <p>5、支持外部JDBC包导入。</p>
+        <p>6、支持更多数据库。</p>
+        <p>7、多语言支持。</p>
+    </div>
+</div>
+
+<div id="six">
+    <h2>六、贡献者</h2>
+    <div class="txt">
+        <span>
+            <a href="https://www.cnblogs.com/lightbc">lightbc</a>
+        </span>
+    </div>
+</div>
+</body>
+</html>

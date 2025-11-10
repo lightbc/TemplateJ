@@ -1,0 +1,61 @@
+{
+  "externalDriver": [
+  ],
+  "typeList": [
+    "MySQL",
+    "Oracle",
+    "SQL Server"
+  ],
+  "defaultDriver": [
+    {
+      "type": "MySQL",
+      "name": "MySQL for 5.1.x",
+      "port": 3306,
+      "prefix": "jdbc:mysql://",
+      "defaultPackage": "com.mysql.jdbc.Driver"
+    },
+    {
+      "type": "MySQL",
+      "name": "MySQL",
+      "port": 3306,
+      "prefix": "jdbc:mysql://",
+      "defaultPackage": "com.mysql.cj.jdbc.Driver"
+    },
+    {
+      "type": "Oracle",
+      "name": "Oracle",
+      "port": 1521,
+      "prefix": "jdbc:oracle:thin:@//",
+      "defaultPackage": "oracle.jdbc.driver.OracleDriver"
+    },
+    {
+      "type": "SQL Server",
+      "name": "SQL Server",
+      "port": 1433,
+      "prefix": "jdbc:sqlserver://",
+      "defaultPackage": "com.microsoft.sqlserver.jdbc.SQLServerDriver"
+    }
+  ],
+  "defaultPackages": [
+    {
+      "type": "MySQL",
+      "packageList": [
+        "com.mysql.cj.jdbc.Driver",
+        "com.mysql.jdbc.Driver"
+      ]
+    },
+    {
+      "type": "Oracle",
+      "packageList": [
+        "oracle.jdbc.driver.OracleDriver",
+        "oracle.jdbc.OracleDriver"
+      ]
+    },
+    {
+      "type": "SQL Server",
+      "packageList": [
+        "com.microsoft.sqlserver.jdbc.SQLServerDriver"
+      ]
+    }
+  ]
+}
